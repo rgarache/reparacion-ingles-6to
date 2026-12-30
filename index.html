@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reparación de Inglés — 6to Grado (12 Temas Completos)</title>
+  <title>Reparación de Inglés — 6to Grado (Vocabulario Completo)</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -13,14 +13,12 @@
       --accent: #0f766e;
       --danger: #dc2626;
       --success: #16a34a;
-      --warning: #d97706;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
       --radius: 14px;
       --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -29,7 +27,6 @@
       line-height: 1.5;
       padding-bottom: 56px;
     }
-
     header {
       background: linear-gradient(135deg, var(--primary), #1e40af);
       color: #fff;
@@ -42,12 +39,7 @@
     }
     header h1 { font-size: 1.2rem; font-weight: 700; }
     header p { font-size: 0.82rem; opacity: 0.92; margin-top: 2px; }
-
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 16px;
-    }
+    .container { max-width: 840px; margin: 0 auto; padding: 16px; }
 
     .student-bar {
       background: var(--card);
@@ -62,11 +54,7 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .student-bar label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
+    .student-bar label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
     .student-bar input {
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -92,29 +80,14 @@
       font-weight: 600;
       margin-bottom: 8px;
     }
-    .progress-track {
-      background: #e2e8f0;
-      border-radius: 999px;
-      height: 11px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      background: var(--success);
-      height: 100%;
-      width: 0%;
-      transition: width 0.3s ease;
-    }
+    .progress-track { background: #e2e8f0; border-radius: 999px; height: 11px; overflow: hidden; }
+    .progress-fill { background: var(--success); height: 100%; width: 0%; transition: width 0.3s ease; }
 
-    .report-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .report-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 
     .topic-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
       gap: 10px;
     }
     .topic-card {
@@ -128,41 +101,15 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 108px;
+      min-height: 112px;
     }
-    .topic-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-    }
-    .topic-card.completed {
-      border-color: var(--success);
-      background: #f0fdf4;
-    }
-    .topic-num {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--primary);
-      letter-spacing: 0.04em;
-    }
+    .topic-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .topic-card.completed { border-color: var(--success); background: #f0fdf4; }
+    .topic-num { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--primary); letter-spacing: 0.04em; }
     .topic-card.completed .topic-num { color: var(--success); }
-    .topic-title {
-      font-size: 0.92rem;
-      font-weight: 600;
-      margin: 4px 0 6px;
-      line-height: 1.25;
-    }
-    .topic-badge {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-    .topic-score-tag {
-      display: inline-block;
-      margin-top: 4px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
+    .topic-title { font-size: 0.92rem; font-weight: 600; margin: 4px 0 6px; line-height: 1.25; }
+    .topic-badge { font-size: 0.72rem; color: var(--muted); }
+    .topic-score-tag { display: inline-block; margin-top: 4px; font-size: 0.72rem; font-weight: 700; color: var(--accent); }
 
     .view { display: none; }
     .view.active { display: block; }
@@ -202,10 +149,7 @@
       color: var(--muted);
       cursor: pointer;
     }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
+    .tab-btn.active { background: var(--primary); color: #fff; }
 
     .panel {
       background: var(--card);
@@ -215,23 +159,32 @@
       border: 1px solid var(--border);
     }
 
+    .search-box {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
     .vocab-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
       gap: 10px;
     }
     .vocab-item {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       background: #f8fafc;
     }
-    .vocab-en { font-weight: 700; font-size: 0.98rem; color: var(--primary-dark); }
-    .vocab-es { font-size: 0.83rem; color: var(--muted); }
+    .vocab-en { font-weight: 700; font-size: 0.96rem; color: var(--primary-dark); }
+    .vocab-es { font-size: 0.82rem; color: var(--muted); }
     .speak-btn {
       border: none;
       background: #dbeafe;
@@ -244,13 +197,7 @@
       flex-shrink: 0;
     }
 
-    .spell-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
+    .spell-meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
     .spell-prompt {
       text-align: center;
       padding: 16px 10px;
@@ -259,11 +206,7 @@
       border: 1px solid var(--border);
       margin-bottom: 14px;
     }
-    .spell-prompt .es-word {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--text);
-    }
+    .spell-prompt .es-word { font-size: 1.35rem; font-weight: 700; color: var(--text); }
     .spell-answer {
       display: flex;
       flex-wrap: wrap;
@@ -289,19 +232,8 @@
       cursor: pointer;
       text-transform: uppercase;
     }
-    .letter-slot.space-slot {
-      width: 15px;
-      border: none;
-      background: transparent;
-      cursor: default;
-    }
-    .letter-pool {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 7px;
-      margin-bottom: 16px;
-    }
+    .letter-slot.space-slot { width: 15px; border: none; background: transparent; cursor: default; }
+    .letter-pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-bottom: 16px; }
     .pool-btn {
       min-width: 36px;
       height: 40px;
@@ -315,22 +247,14 @@
       box-shadow: 0 2px 4px rgba(0,0,0,0.06);
       text-transform: uppercase;
     }
-    .pool-btn.used {
-      opacity: 0.26;
-      pointer-events: none;
-    }
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-    }
+    .pool-btn.used { opacity: 0.26; pointer-events: none; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
     .btn {
       border: none;
-      padding: 10px 15px;
+      padding: 10px 14px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -340,27 +264,12 @@
     .btn-secondary { background: #e2e8f0; color: var(--text); }
     .btn-success { background: var(--success); color: #fff; }
     .btn-wa { background: #16a34a; color: #fff; }
-    .feedback {
-      text-align: center;
-      font-weight: 700;
-      margin-top: 12px;
-      min-height: 24px;
-      font-size: 0.94rem;
-    }
+    .feedback { text-align: center; font-weight: 700; margin-top: 12px; min-height: 24px; font-size: 0.94rem; }
     .feedback.ok { color: var(--success); }
     .feedback.err { color: var(--danger); }
 
-    .quiz-q {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-    .quiz-options {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .quiz-q { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; }
+    .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
     .quiz-opt {
       text-align: left;
       padding: 12px 14px;
@@ -376,28 +285,12 @@
     .quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
     .quiz-opt:disabled { cursor: default; }
 
-    .score-box {
-      text-align: center;
-      padding: 20px 10px;
-    }
+    .score-box { text-align: center; padding: 20px 10px; }
     .score-box h3 { font-size: 1.35rem; margin-bottom: 6px; }
 
-    /* Report Table */
-    .report-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 12px 0;
-      font-size: 0.85rem;
-    }
-    .report-table th, .report-table td {
-      border: 1px solid var(--border);
-      padding: 8px 6px;
-      text-align: left;
-    }
-    .report-table th {
-      background: #f1f5f9;
-      font-weight: 700;
-    }
+    .report-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.85rem; }
+    .report-table th, .report-table td { border: 1px solid var(--border); padding: 8px 6px; text-align: left; }
+    .report-table th { background: #f1f5f9; font-weight: 700; }
     .badge-ok { color: var(--success); font-weight: 700; }
     .badge-pending { color: var(--muted); }
 
@@ -417,7 +310,7 @@
 
 <header>
   <h1>📘 Reparación de Inglés — 6to Grado</h1>
-  <p>12 Temas • 180+ palabras • 120 ejercicios • Reporte para el profesor</p>
+  <p>12 Temas • 527 palabras • 120 ejercicios • Reporte por WhatsApp</p>
 </header>
 
 <div class="container">
@@ -459,7 +352,8 @@
     </div>
 
     <div id="tab-vocab" class="panel">
-      <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">Toca 🔊 para escuchar la pronunciación en inglés.</p>
+      <input type="text" id="vocab-search" class="search-box" placeholder="🔍 Buscar palabra en inglés o español..." oninput="renderVocab()" />
+      <p id="vocab-count" style="font-size: 0.82rem; color: var(--muted); margin-bottom: 10px;"></p>
       <div id="vocab-list" class="vocab-list"></div>
     </div>
 
@@ -476,6 +370,7 @@
       <div id="spell-answer" class="spell-answer"></div>
       <div id="spell-pool" class="letter-pool"></div>
       <div class="btn-row">
+        <button class="btn btn-secondary" onclick="prevSpell()">← Anterior</button>
         <button class="btn btn-secondary" onclick="clearSpell()">Borrar</button>
         <button class="btn btn-primary" onclick="checkSpell()">Comprobar</button>
         <button class="btn btn-success" onclick="nextSpell()">Siguiente →</button>
@@ -516,406 +411,3412 @@
 <script>
 const TOPICS = [
   {
-    id: 1,
-    title: "Personal information and response",
-    vocab: [
-      { en: "name", es: "nombre" },
-      { en: "first name", es: "primer nombre" },
-      { en: "last name", es: "apellido" },
-      { en: "surname", es: "apellido (formal)" },
-      { en: "nickname", es: "apodo" },
-      { en: "age", es: "edad" },
-      { en: "birthday", es: "cumpleaños" },
-      { en: "address", es: "dirección" },
-      { en: "phone number", es: "número de teléfono" },
-      { en: "email", es: "correo electrónico" },
-      { en: "city", es: "ciudad" },
-      { en: "country", es: "país" },
-      { en: "occupation", es: "ocupación" },
-      { en: "student", es: "estudiante" },
-      { en: "grade", es: "grado escolar" },
-      { en: "hobby", es: "pasatiempo" }
+    "id": 1,
+    "title": "Personal information and response",
+    "vocab": [
+      {
+        "en": "name",
+        "es": "nombre"
+      },
+      {
+        "en": "first name",
+        "es": "primer nombre"
+      },
+      {
+        "en": "middle name",
+        "es": "segundo nombre"
+      },
+      {
+        "en": "last name",
+        "es": "apellido"
+      },
+      {
+        "en": "surname",
+        "es": "apellido (formal)"
+      },
+      {
+        "en": "full name",
+        "es": "nombre completo"
+      },
+      {
+        "en": "nickname",
+        "es": "apodo"
+      },
+      {
+        "en": "age",
+        "es": "edad"
+      },
+      {
+        "en": "birthday",
+        "es": "cumpleaños"
+      },
+      {
+        "en": "date of birth",
+        "es": "fecha de nacimiento"
+      },
+      {
+        "en": "address",
+        "es": "dirección"
+      },
+      {
+        "en": "street",
+        "es": "calle"
+      },
+      {
+        "en": "neighborhood",
+        "es": "barrio / vecindario"
+      },
+      {
+        "en": "city",
+        "es": "ciudad"
+      },
+      {
+        "en": "state",
+        "es": "estado / departamento"
+      },
+      {
+        "en": "country",
+        "es": "país"
+      },
+      {
+        "en": "nationality",
+        "es": "nacionalidad"
+      },
+      {
+        "en": "zip code",
+        "es": "código postal"
+      },
+      {
+        "en": "phone number",
+        "es": "número de teléfono"
+      },
+      {
+        "en": "cell phone",
+        "es": "celular"
+      },
+      {
+        "en": "email",
+        "es": "correo electrónico"
+      },
+      {
+        "en": "occupation",
+        "es": "ocupación / profesión"
+      },
+      {
+        "en": "job",
+        "es": "trabajo"
+      },
+      {
+        "en": "student",
+        "es": "estudiante"
+      },
+      {
+        "en": "teacher",
+        "es": "profesor / profesora"
+      },
+      {
+        "en": "school",
+        "es": "escuela / colegio"
+      },
+      {
+        "en": "grade",
+        "es": "grado escolar"
+      },
+      {
+        "en": "hobby",
+        "es": "pasatiempo"
+      },
+      {
+        "en": "favorite color",
+        "es": "color favorito"
+      },
+      {
+        "en": "favorite food",
+        "es": "comida favorita"
+      },
+      {
+        "en": "favorite sport",
+        "es": "deporte favorito"
+      },
+      {
+        "en": "favorite subject",
+        "es": "materia favorita"
+      },
+      {
+        "en": "gender",
+        "es": "género"
+      },
+      {
+        "en": "male",
+        "es": "masculino"
+      },
+      {
+        "en": "female",
+        "es": "femenino"
+      },
+      {
+        "en": "signature",
+        "es": "firma"
+      },
+      {
+        "en": "hometown",
+        "es": "ciudad natal"
+      },
+      {
+        "en": "language",
+        "es": "idioma"
+      },
+      {
+        "en": "introduce",
+        "es": "presentar(se)"
+      },
+      {
+        "en": "nice to meet you",
+        "es": "mucho gusto"
+      }
     ],
-    quiz: [
-      { q: "¿Cómo respondes a 'What is your name?'", opts: ["I am twelve years old.", "My name is Lucas.", "I live in Managua.", "I am fine."], a: 1 },
-      { q: "¿Qué significa 'How old are you?'", opts: ["¿Cómo estás?", "¿Dónde vives?", "¿Cuántos años tienes?", "¿Cuándo es tu cumpleaños?"], a: 2 },
-      { q: "Respuesta correcta para 'Where do you live?'", opts: ["I live in Granada.", "My birthday is in May.", "I am fine, thanks.", "My surname is Pérez."], a: 0 },
-      { q: "¿Cuál palabra significa 'apellido'?", opts: ["nickname", "address", "surname", "age"], a: 2 },
-      { q: "Completa: 'My ______ is 555-1234.'", opts: ["birthday", "phone number", "name", "email"], a: 1 },
-      { q: "Si te preguntan 'When is your birthday?', respondes:", opts: ["It is on July 10th.", "I am a student.", "My hobby is soccer.", "I am from Mexico."], a: 0 },
-      { q: "¿Qué pregunta corresponde a 'I am a student'?", opts: ["What is your age?", "What do you do?", "Where are you from?", "How are you?"], a: 1 },
-      { q: "¿Qué significa 'nickname'?", opts: ["dirección", "apodo", "ciudad", "país"], a: 1 },
-      { q: "Completa: 'My ______ is maria@mail.com.'", opts: ["email", "grade", "city", "occupation"], a: 0 },
-      { q: "Respuesta correcta para 'Nice to meet you!'", opts: ["I am 11 years old.", "Nice to meet you, too!", "My name is Ana.", "In sixth grade."], a: 1 }
+    "quiz": [
+      {
+        "q": "¿Cómo respondes a 'What is your name?'",
+        "opts": [
+          "I am twelve years old.",
+          "My name is Lucas.",
+          "I live in Managua.",
+          "I am fine."
+        ],
+        "a": 1
+      },
+      {
+        "q": "¿Qué significa 'How old are you?'",
+        "opts": [
+          "¿Cómo estás?",
+          "¿Dónde vives?",
+          "¿Cuántos años tienes?",
+          "¿Cuándo es tu cumpleaños?"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Respuesta correcta para 'Where do you live?'",
+        "opts": [
+          "I live in Granada.",
+          "My birthday is in May.",
+          "I am fine, thanks.",
+          "My surname is Pérez."
+        ],
+        "a": 0
+      },
+      {
+        "q": "¿Cuál palabra significa 'apellido'?",
+        "opts": [
+          "nickname",
+          "address",
+          "surname",
+          "age"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Completa: 'My ______ is 555-1234.'",
+        "opts": [
+          "birthday",
+          "phone number",
+          "name",
+          "email"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Si te preguntan 'When is your birthday?', respondes:",
+        "opts": [
+          "It is on July 10th.",
+          "I am a student.",
+          "My hobby is soccer.",
+          "I am from Mexico."
+        ],
+        "a": 0
+      },
+      {
+        "q": "¿Qué pregunta corresponde a 'I am a student'?",
+        "opts": [
+          "What is your age?",
+          "What do you do?",
+          "Where are you from?",
+          "How are you?"
+        ],
+        "a": 1
+      },
+      {
+        "q": "¿Qué significa 'nickname'?",
+        "opts": [
+          "dirección",
+          "apodo",
+          "ciudad",
+          "país"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Completa: 'My ______ is maria@mail.com.'",
+        "opts": [
+          "email",
+          "grade",
+          "city",
+          "occupation"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Respuesta correcta para 'Nice to meet you!'",
+        "opts": [
+          "I am 11 years old.",
+          "Nice to meet you, too!",
+          "My name is Ana.",
+          "In sixth grade."
+        ],
+        "a": 1
+      }
     ]
   },
   {
-    id: 2,
-    title: "Countries and Nationalities",
-    vocab: [
-      { en: "Nicaragua", es: "Nicaragua" },
-      { en: "Nicaraguan", es: "nicaragüense" },
-      { en: "Mexico", es: "México" },
-      { en: "Mexican", es: "mexicano/a" },
-      { en: "Spain", es: "España" },
-      { en: "Spanish", es: "español/a" },
-      { en: "Japan", es: "Japón" },
-      { en: "Japanese", es: "japonés/a" },
-      { en: "France", es: "Francia" },
-      { en: "French", es: "francés/a" },
-      { en: "Brazil", es: "Brasil" },
-      { en: "Brazilian", es: "brasileño/a" },
-      { en: "Italy", es: "Italia" },
-      { en: "Italian", es: "italiano/a" },
-      { en: "Canada", es: "Canadá" },
-      { en: "Canadian", es: "canadiense" }
+    "id": 2,
+    "title": "Countries and Nationalities",
+    "vocab": [
+      {
+        "en": "Nicaragua",
+        "es": "Nicaragua"
+      },
+      {
+        "en": "Nicaraguan",
+        "es": "nicaragüense"
+      },
+      {
+        "en": "Costa Rica",
+        "es": "Costa Rica"
+      },
+      {
+        "en": "Costa Rican",
+        "es": "costarricense"
+      },
+      {
+        "en": "Honduras",
+        "es": "Honduras"
+      },
+      {
+        "en": "Honduran",
+        "es": "hondureño/a"
+      },
+      {
+        "en": "El Salvador",
+        "es": "El Salvador"
+      },
+      {
+        "en": "Salvadoran",
+        "es": "salvadoreño/a"
+      },
+      {
+        "en": "Guatemala",
+        "es": "Guatemala"
+      },
+      {
+        "en": "Guatemalan",
+        "es": "guatemalteco/a"
+      },
+      {
+        "en": "Panama",
+        "es": "Panamá"
+      },
+      {
+        "en": "Panamanian",
+        "es": "panameño/a"
+      },
+      {
+        "en": "Mexico",
+        "es": "México"
+      },
+      {
+        "en": "Mexican",
+        "es": "mexicano/a"
+      },
+      {
+        "en": "United States",
+        "es": "Estados Unidos"
+      },
+      {
+        "en": "American",
+        "es": "estadounidense"
+      },
+      {
+        "en": "Canada",
+        "es": "Canadá"
+      },
+      {
+        "en": "Canadian",
+        "es": "canadiense"
+      },
+      {
+        "en": "Colombia",
+        "es": "Colombia"
+      },
+      {
+        "en": "Colombian",
+        "es": "colombiano/a"
+      },
+      {
+        "en": "Argentina",
+        "es": "Argentina"
+      },
+      {
+        "en": "Argentine",
+        "es": "argentino/a"
+      },
+      {
+        "en": "Brazil",
+        "es": "Brasil"
+      },
+      {
+        "en": "Brazilian",
+        "es": "brasileño/a"
+      },
+      {
+        "en": "Chile",
+        "es": "Chile"
+      },
+      {
+        "en": "Chilean",
+        "es": "chileno/a"
+      },
+      {
+        "en": "Peru",
+        "es": "Perú"
+      },
+      {
+        "en": "Peruvian",
+        "es": "peruano/a"
+      },
+      {
+        "en": "Spain",
+        "es": "España"
+      },
+      {
+        "en": "Spanish",
+        "es": "español/a"
+      },
+      {
+        "en": "France",
+        "es": "Francia"
+      },
+      {
+        "en": "French",
+        "es": "francés/a"
+      },
+      {
+        "en": "Italy",
+        "es": "Italia"
+      },
+      {
+        "en": "Italian",
+        "es": "italiano/a"
+      },
+      {
+        "en": "Germany",
+        "es": "Alemania"
+      },
+      {
+        "en": "German",
+        "es": "alemán/a"
+      },
+      {
+        "en": "England",
+        "es": "Inglaterra"
+      },
+      {
+        "en": "English",
+        "es": "inglés/a"
+      },
+      {
+        "en": "United Kingdom",
+        "es": "Reino Unido"
+      },
+      {
+        "en": "British",
+        "es": "británico/a"
+      },
+      {
+        "en": "Portugal",
+        "es": "Portugal"
+      },
+      {
+        "en": "Portuguese",
+        "es": "portugués/a"
+      },
+      {
+        "en": "China",
+        "es": "China"
+      },
+      {
+        "en": "Chinese",
+        "es": "chino/a"
+      },
+      {
+        "en": "Japan",
+        "es": "Japón"
+      },
+      {
+        "en": "Japanese",
+        "es": "japonés/a"
+      },
+      {
+        "en": "South Korea",
+        "es": "Corea del Sur"
+      },
+      {
+        "en": "Korean",
+        "es": "coreano/a"
+      },
+      {
+        "en": "India",
+        "es": "India"
+      },
+      {
+        "en": "Indian",
+        "es": "indio/a"
+      },
+      {
+        "en": "Australia",
+        "es": "Australia"
+      },
+      {
+        "en": "Australian",
+        "es": "australiano/a"
+      },
+      {
+        "en": "Egypt",
+        "es": "Egipto"
+      },
+      {
+        "en": "Egyptian",
+        "es": "egipcio/a"
+      },
+      {
+        "en": "Russia",
+        "es": "Rusia"
+      },
+      {
+        "en": "Russian",
+        "es": "ruso/a"
+      }
     ],
-    quiz: [
-      { q: "If you are from Mexico, you are ______.", opts: ["Spanish", "Mexican", "French", "Japan"], a: 1 },
-      { q: "¿Cuál es la nacionalidad de 'Japan'?", opts: ["Japan", "Japanish", "Japanese", "Japanan"], a: 2 },
-      { q: "People from France are ______.", opts: ["France", "French", "Spanish", "Mexican"], a: 1 },
-      { q: "I am from Nicaragua. I am ______.", opts: ["Nicaraguan", "Nicaragua", "Spanish", "American"], a: 0 },
-      { q: "¿Qué país corresponde a 'Spanish'?", opts: ["Mexico", "France", "Spain", "Japan"], a: 2 },
-      { q: "Maria is from Italy. She is ______.", opts: ["Italian", "French", "Brazilian", "Canadian"], a: 0 },
-      { q: "Pedro is from Brazil. He is ______.", opts: ["Brazil", "Brazilian", "Spanish", "Mexican"], a: 1 },
-      { q: "People from Canada are ______.", opts: ["Canada", "Canadian", "French", "Japanese"], a: 1 },
-      { q: "¿Dónde vive una persona 'Japanese'?", opts: ["Spain", "Italy", "Japan", "Brazil"], a: 2 },
-      { q: "Completa: 'My teacher is from ______. She is Italian.'", opts: ["France", "Italy", "Canada", "Mexico"], a: 1 }
+    "quiz": [
+      {
+        "q": "If you are from Mexico, you are ______.",
+        "opts": [
+          "Spanish",
+          "Mexican",
+          "French",
+          "Japan"
+        ],
+        "a": 1
+      },
+      {
+        "q": "¿Cuál es la nacionalidad de 'Japan'?",
+        "opts": [
+          "Japan",
+          "Japanish",
+          "Japanese",
+          "Japanan"
+        ],
+        "a": 2
+      },
+      {
+        "q": "People from France are ______.",
+        "opts": [
+          "France",
+          "French",
+          "Spanish",
+          "Mexican"
+        ],
+        "a": 1
+      },
+      {
+        "q": "I am from Nicaragua. I am ______.",
+        "opts": [
+          "Nicaraguan",
+          "Nicaragua",
+          "Spanish",
+          "American"
+        ],
+        "a": 0
+      },
+      {
+        "q": "¿Qué país corresponde a 'Spanish'?",
+        "opts": [
+          "Mexico",
+          "France",
+          "Spain",
+          "Japan"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Maria is from Italy. She is ______.",
+        "opts": [
+          "Italian",
+          "French",
+          "Brazilian",
+          "Canadian"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Pedro is from Brazil. He is ______.",
+        "opts": [
+          "Brazil",
+          "Brazilian",
+          "Spanish",
+          "Mexican"
+        ],
+        "a": 1
+      },
+      {
+        "q": "People from Canada are ______.",
+        "opts": [
+          "Canada",
+          "Canadian",
+          "French",
+          "Japanese"
+        ],
+        "a": 1
+      },
+      {
+        "q": "¿Dónde vive una persona 'Japanese'?",
+        "opts": [
+          "Spain",
+          "Italy",
+          "Japan",
+          "Brazil"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Completa: 'My teacher is from ______. She is Italian.'",
+        "opts": [
+          "France",
+          "Italy",
+          "Canada",
+          "Mexico"
+        ],
+        "a": 1
+      }
     ]
   },
   {
-    id: 3,
-    title: "Should and ought to and must",
-    vocab: [
-      { en: "should", es: "debería (consejo)" },
-      { en: "should not", es: "no debería" },
-      { en: "ought to", es: "debería (consejo formal)" },
-      { en: "must", es: "deber (obligación fuerte)" },
-      { en: "must not", es: "no deber (prohibición)" },
-      { en: "advice", es: "consejo" },
-      { en: "obligation", es: "obligación" },
-      { en: "rule", es: "regla" },
-      { en: "law", es: "ley" },
-      { en: "respect", es: "respetar" },
-      { en: "study", es: "estudiar" },
-      { en: "listen", es: "escuchar" },
-      { en: "obey", es: "obedecer" },
-      { en: "protect", es: "proteger" },
-      { en: "healthy", es: "saludable" }
+    "id": 3,
+    "title": "Should and ought to and must",
+    "vocab": [
+      {
+        "en": "should",
+        "es": "debería (consejo)"
+      },
+      {
+        "en": "should not",
+        "es": "no debería"
+      },
+      {
+        "en": "shouldn't",
+        "es": "no debería (contracción)"
+      },
+      {
+        "en": "ought to",
+        "es": "debería (consejo moral/formal)"
+      },
+      {
+        "en": "ought not to",
+        "es": "no debería (formal)"
+      },
+      {
+        "en": "must",
+        "es": "deber (obligación fuerte)"
+      },
+      {
+        "en": "must not",
+        "es": "no deber (prohibición)"
+      },
+      {
+        "en": "mustn't",
+        "es": "no deber (contracción)"
+      },
+      {
+        "en": "advice",
+        "es": "consejo"
+      },
+      {
+        "en": "recommendation",
+        "es": "recomendación"
+      },
+      {
+        "en": "suggestion",
+        "es": "sugerencia"
+      },
+      {
+        "en": "obligation",
+        "es": "obligación"
+      },
+      {
+        "en": "duty",
+        "es": "deber"
+      },
+      {
+        "en": "prohibition",
+        "es": "prohibición"
+      },
+      {
+        "en": "rule",
+        "es": "regla"
+      },
+      {
+        "en": "law",
+        "es": "ley"
+      },
+      {
+        "en": "warning",
+        "es": "advertencia"
+      },
+      {
+        "en": "necessary",
+        "es": "necesario"
+      },
+      {
+        "en": "important",
+        "es": "importante"
+      },
+      {
+        "en": "forbidden",
+        "es": "prohibido"
+      },
+      {
+        "en": "allowed",
+        "es": "permitido"
+      },
+      {
+        "en": "respect",
+        "es": "respetar"
+      },
+      {
+        "en": "obey",
+        "es": "obedecer"
+      },
+      {
+        "en": "follow rules",
+        "es": "seguir las reglas"
+      },
+      {
+        "en": "study hard",
+        "es": "estudiar mucho"
+      },
+      {
+        "en": "listen carefully",
+        "es": "escuchar con atención"
+      },
+      {
+        "en": "tell the truth",
+        "es": "decir la verdad"
+      },
+      {
+        "en": "be polite",
+        "es": "ser educado"
+      },
+      {
+        "en": "be on time",
+        "es": "llegar a tiempo"
+      },
+      {
+        "en": "wear a seatbelt",
+        "es": "usar cinturón de seguridad"
+      },
+      {
+        "en": "eat healthy",
+        "es": "comer saludable"
+      },
+      {
+        "en": "drink water",
+        "es": "tomar agua"
+      },
+      {
+        "en": "exercise",
+        "es": "hacer ejercicio"
+      },
+      {
+        "en": "rest",
+        "es": "descansar"
+      },
+      {
+        "en": "cheat",
+        "es": "hacer trampa"
+      },
+      {
+        "en": "lie",
+        "es": "mentir"
+      },
+      {
+        "en": "litter",
+        "es": "tirar basura"
+      }
     ],
-    quiz: [
-      { q: "You ______ wear a seatbelt. It is the law.", opts: ["should", "ought to", "must", "advice"], a: 2 },
-      { q: "¿Qué modal se usa principalmente para dar un consejo?", opts: ["must", "should", "must not", "rule"], a: 1 },
-      { q: "Completa: 'Students ______ respect their teachers.' (consejo)", opts: ["ought to", "must not", "ought", "rule"], a: 0 },
-      { q: "You ______ cheat on the exam. (prohibición)", opts: ["should", "ought to", "must not", "must"], a: 2 },
-      { q: "Si tienes fiebre, tu doctor dice: 'You ______ rest.'", opts: ["must not", "should", "rule", "study"], a: 1 },
-      { q: "Drivers ______ stop at a red light.", opts: ["should not", "must", "ought", "advice"], a: 1 },
-      { q: "You ______ eat too much junk food. (consejo negativo)", opts: ["must", "should not", "ought to", "study"], a: 1 },
-      { q: "¿Cuál modal expresa la obligación MÁS fuerte?", opts: ["should", "ought to", "must", "advice"], a: 2 },
-      { q: "We ______ help our parents at home. (consejo)", opts: ["ought to", "must not", "should not", "law"], a: 0 },
-      { q: "You ______ smoke in the hospital. (prohibido)", opts: ["should", "ought to", "must not", "must"], a: 2 }
+    "quiz": [
+      {
+        "q": "You ______ wear a seatbelt. It is the law.",
+        "opts": [
+          "should",
+          "ought to",
+          "must",
+          "advice"
+        ],
+        "a": 2
+      },
+      {
+        "q": "¿Qué modal se usa principalmente para dar un consejo?",
+        "opts": [
+          "must",
+          "should",
+          "must not",
+          "rule"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Completa: 'Students ______ respect their teachers.' (consejo)",
+        "opts": [
+          "ought to",
+          "must not",
+          "ought",
+          "rule"
+        ],
+        "a": 0
+      },
+      {
+        "q": "You ______ cheat on the exam. (prohibición)",
+        "opts": [
+          "should",
+          "ought to",
+          "must not",
+          "must"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Si tienes fiebre, tu doctor dice: 'You ______ rest.'",
+        "opts": [
+          "must not",
+          "should",
+          "rule",
+          "study"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Drivers ______ stop at a red light.",
+        "opts": [
+          "should not",
+          "must",
+          "ought",
+          "advice"
+        ],
+        "a": 1
+      },
+      {
+        "q": "You ______ eat too much junk food. (consejo negativo)",
+        "opts": [
+          "must",
+          "should not",
+          "ought to",
+          "study"
+        ],
+        "a": 1
+      },
+      {
+        "q": "¿Cuál modal expresa la obligación MÁS fuerte?",
+        "opts": [
+          "should",
+          "ought to",
+          "must",
+          "advice"
+        ],
+        "a": 2
+      },
+      {
+        "q": "We ______ help our parents at home. (consejo)",
+        "opts": [
+          "ought to",
+          "must not",
+          "should not",
+          "law"
+        ],
+        "a": 0
+      },
+      {
+        "q": "You ______ smoke in the hospital. (prohibido)",
+        "opts": [
+          "should",
+          "ought to",
+          "must not",
+          "must"
+        ],
+        "a": 2
+      }
     ]
   },
   {
-    id: 4,
-    title: "Body parts and Organs",
-    vocab: [
-      { en: "head", es: "cabeza" },
-      { en: "brain", es: "cerebro" },
-      { en: "heart", es: "corazón" },
-      { en: "lungs", es: "pulmones" },
-      { en: "stomach", es: "estómago" },
-      { en: "liver", es: "hígado" },
-      { en: "kidneys", es: "riñones" },
-      { en: "shoulder", es: "hombro" },
-      { en: "elbow", es: "codo" },
-      { en: "wrist", es: "muñeca" },
-      { en: "finger", es: "dedo de la mano" },
-      { en: "knee", es: "rodilla" },
-      { en: "ankle", es: "tobillo" },
-      { en: "skeleton", es: "esqueleto" },
-      { en: "muscle", es: "músculo" }
+    "id": 4,
+    "title": "Body parts and Organs",
+    "vocab": [
+      {
+        "en": "head",
+        "es": "cabeza"
+      },
+      {
+        "en": "hair",
+        "es": "cabello"
+      },
+      {
+        "en": "face",
+        "es": "rostro / cara"
+      },
+      {
+        "en": "forehead",
+        "es": "frente"
+      },
+      {
+        "en": "eyebrow",
+        "es": "ceja"
+      },
+      {
+        "en": "eyelash",
+        "es": "pestaña"
+      },
+      {
+        "en": "eye",
+        "es": "ojo"
+      },
+      {
+        "en": "ear",
+        "es": "oreja / oído"
+      },
+      {
+        "en": "nose",
+        "es": "nariz"
+      },
+      {
+        "en": "cheek",
+        "es": "mejilla"
+      },
+      {
+        "en": "mouth",
+        "es": "boca"
+      },
+      {
+        "en": "lip",
+        "es": "labio"
+      },
+      {
+        "en": "tooth",
+        "es": "diente"
+      },
+      {
+        "en": "teeth",
+        "es": "dientes"
+      },
+      {
+        "en": "tongue",
+        "es": "lengua"
+      },
+      {
+        "en": "chin",
+        "es": "barbilla"
+      },
+      {
+        "en": "neck",
+        "es": "cuello"
+      },
+      {
+        "en": "throat",
+        "es": "garganta"
+      },
+      {
+        "en": "shoulder",
+        "es": "hombro"
+      },
+      {
+        "en": "chest",
+        "es": "pecho"
+      },
+      {
+        "en": "back",
+        "es": "espalda"
+      },
+      {
+        "en": "arm",
+        "es": "brazo"
+      },
+      {
+        "en": "elbow",
+        "es": "codo"
+      },
+      {
+        "en": "wrist",
+        "es": "muñeca"
+      },
+      {
+        "en": "hand",
+        "es": "mano"
+      },
+      {
+        "en": "finger",
+        "es": "dedo de la mano"
+      },
+      {
+        "en": "thumb",
+        "es": "pulgar"
+      },
+      {
+        "en": "nail",
+        "es": "uña"
+      },
+      {
+        "en": "waist",
+        "es": "cintura"
+      },
+      {
+        "en": "hip",
+        "es": "cadera"
+      },
+      {
+        "en": "leg",
+        "es": "pierna"
+      },
+      {
+        "en": "thigh",
+        "es": "muslo"
+      },
+      {
+        "en": "knee",
+        "es": "rodilla"
+      },
+      {
+        "en": "calf",
+        "es": "pantorrilla"
+      },
+      {
+        "en": "ankle",
+        "es": "tobillo"
+      },
+      {
+        "en": "foot",
+        "es": "pie"
+      },
+      {
+        "en": "feet",
+        "es": "pies"
+      },
+      {
+        "en": "heel",
+        "es": "talón"
+      },
+      {
+        "en": "toe",
+        "es": "dedo del pie"
+      },
+      {
+        "en": "skin",
+        "es": "piel"
+      },
+      {
+        "en": "bone",
+        "es": "hueso"
+      },
+      {
+        "en": "skeleton",
+        "es": "esqueleto"
+      },
+      {
+        "en": "muscle",
+        "es": "músculo"
+      },
+      {
+        "en": "blood",
+        "es": "sangre"
+      },
+      {
+        "en": "brain",
+        "es": "cerebro"
+      },
+      {
+        "en": "heart",
+        "es": "corazón"
+      },
+      {
+        "en": "lungs",
+        "es": "pulmones"
+      },
+      {
+        "en": "stomach",
+        "es": "estómago"
+      },
+      {
+        "en": "liver",
+        "es": "hígado"
+      },
+      {
+        "en": "kidneys",
+        "es": "riñones"
+      },
+      {
+        "en": "intestine",
+        "es": "intestino"
+      },
+      {
+        "en": "bladder",
+        "es": "vejiga"
+      },
+      {
+        "en": "pancreas",
+        "es": "páncreas"
+      },
+      {
+        "en": "ribs",
+        "es": "costillas"
+      },
+      {
+        "en": "spine",
+        "es": "columna vertebral"
+      },
+      {
+        "en": "skull",
+        "es": "cráneo"
+      }
     ],
-    quiz: [
-      { q: "Which organ pumps blood through the body?", opts: ["stomach", "lungs", "heart", "brain"], a: 2 },
-      { q: "We use our ______ to breathe air.", opts: ["lungs", "liver", "knee", "elbow"], a: 0 },
-      { q: "¿Qué órgano ayuda a pensar y controlar el cuerpo?", opts: ["heart", "brain", "stomach", "shoulder"], a: 1 },
-      { q: "¿Cómo se dice 'rodilla' en inglés?", opts: ["elbow", "shoulder", "knee", "liver"], a: 2 },
-      { q: "Food goes into your ______ when you eat.", opts: ["lungs", "stomach", "brain", "heart"], a: 1 },
-      { q: "¿Qué parte une la mano con el brazo?", opts: ["ankle", "wrist", "knee", "shoulder"], a: 1 },
-      { q: "¿Cómo se dice 'tobillo' en inglés?", opts: ["elbow", "wrist", "ankle", "finger"], a: 2 },
-      { q: "The ______ cleans the blood and helps digestion.", opts: ["liver", "elbow", "knee", "head"], a: 0 },
-      { q: "Which organs filter waste from the blood to make urine?", opts: ["lungs", "kidneys", "heart", "brain"], a: 1 },
-      { q: "¿Qué significa 'skeleton'?", opts: ["músculo", "corazón", "esqueleto", "hombro"], a: 2 }
+    "quiz": [
+      {
+        "q": "Which organ pumps blood through the body?",
+        "opts": [
+          "stomach",
+          "lungs",
+          "heart",
+          "brain"
+        ],
+        "a": 2
+      },
+      {
+        "q": "We use our ______ to breathe air.",
+        "opts": [
+          "lungs",
+          "liver",
+          "knee",
+          "elbow"
+        ],
+        "a": 0
+      },
+      {
+        "q": "¿Qué órgano ayuda a pensar y controlar el cuerpo?",
+        "opts": [
+          "heart",
+          "brain",
+          "stomach",
+          "shoulder"
+        ],
+        "a": 1
+      },
+      {
+        "q": "¿Cómo se dice 'rodilla' en inglés?",
+        "opts": [
+          "elbow",
+          "shoulder",
+          "knee",
+          "liver"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Food goes into your ______ when you eat.",
+        "opts": [
+          "lungs",
+          "stomach",
+          "brain",
+          "heart"
+        ],
+        "a": 1
+      },
+      {
+        "q": "¿Qué parte une la mano con el brazo?",
+        "opts": [
+          "ankle",
+          "wrist",
+          "knee",
+          "shoulder"
+        ],
+        "a": 1
+      },
+      {
+        "q": "¿Cómo se dice 'tobillo' en inglés?",
+        "opts": [
+          "elbow",
+          "wrist",
+          "ankle",
+          "finger"
+        ],
+        "a": 2
+      },
+      {
+        "q": "The ______ cleans the blood and helps digestion.",
+        "opts": [
+          "liver",
+          "elbow",
+          "knee",
+          "head"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Which organs filter waste from the blood to make urine?",
+        "opts": [
+          "lungs",
+          "kidneys",
+          "heart",
+          "brain"
+        ],
+        "a": 1
+      },
+      {
+        "q": "¿Qué significa 'skeleton'?",
+        "opts": [
+          "músculo",
+          "corazón",
+          "esqueleto",
+          "hombro"
+        ],
+        "a": 2
+      }
     ]
   },
   {
-    id: 5,
-    title: "Family types and members",
-    vocab: [
-      { en: "nuclear family", es: "familia nuclear" },
-      { en: "extended family", es: "familia extendida" },
-      { en: "single parent", es: "padre/madre soltero/a" },
-      { en: "blended family", es: "familia ensamblada" },
-      { en: "mother", es: "madre" },
-      { en: "father", es: "padre" },
-      { en: "brother", es: "hermano" },
-      { en: "sister", es: "hermana" },
-      { en: "cousin", es: "primo / prima" },
-      { en: "nephew", es: "sobrino" },
-      { en: "niece", es: "sobrina" },
-      { en: "uncle", es: "tío" },
-      { en: "aunt", es: "tía" },
-      { en: "grandfather", es: "abuelo" },
-      { en: "grandmother", es: "abuela" }
+    "id": 5,
+    "title": "Family types and members",
+    "vocab": [
+      {
+        "en": "nuclear family",
+        "es": "familia nuclear"
+      },
+      {
+        "en": "extended family",
+        "es": "familia extendida"
+      },
+      {
+        "en": "single parent family",
+        "es": "familia monoparental"
+      },
+      {
+        "en": "blended family",
+        "es": "familia ensamblada"
+      },
+      {
+        "en": "adoptive family",
+        "es": "familia adoptiva"
+      },
+      {
+        "en": "foster family",
+        "es": "familia de acogida"
+      },
+      {
+        "en": "childless family",
+        "es": "familia sin hijos"
+      },
+      {
+        "en": "parents",
+        "es": "padres"
+      },
+      {
+        "en": "mother",
+        "es": "madre"
+      },
+      {
+        "en": "father",
+        "es": "padre"
+      },
+      {
+        "en": "son",
+        "es": "hijo"
+      },
+      {
+        "en": "daughter",
+        "es": "hija"
+      },
+      {
+        "en": "brother",
+        "es": "hermano"
+      },
+      {
+        "en": "sister",
+        "es": "hermana"
+      },
+      {
+        "en": "siblings",
+        "es": "hermanos (en general)"
+      },
+      {
+        "en": "only child",
+        "es": "hijo único"
+      },
+      {
+        "en": "twins",
+        "es": "gemelos"
+      },
+      {
+        "en": "husband",
+        "es": "esposo"
+      },
+      {
+        "en": "wife",
+        "es": "esposa"
+      },
+      {
+        "en": "grandparents",
+        "es": "abuelos"
+      },
+      {
+        "en": "grandfather",
+        "es": "abuelo"
+      },
+      {
+        "en": "grandmother",
+        "es": "abuela"
+      },
+      {
+        "en": "grandson",
+        "es": "nieto"
+      },
+      {
+        "en": "granddaughter",
+        "es": "nieta"
+      },
+      {
+        "en": "great-grandfather",
+        "es": "bisabuelo"
+      },
+      {
+        "en": "great-grandmother",
+        "es": "bisabuela"
+      },
+      {
+        "en": "uncle",
+        "es": "tío"
+      },
+      {
+        "en": "aunt",
+        "es": "tía"
+      },
+      {
+        "en": "cousin",
+        "es": "primo / prima"
+      },
+      {
+        "en": "nephew",
+        "es": "sobrino"
+      },
+      {
+        "en": "niece",
+        "es": "sobrina"
+      },
+      {
+        "en": "stepfather",
+        "es": "padrastro"
+      },
+      {
+        "en": "stepmother",
+        "es": "madrastra"
+      },
+      {
+        "en": "stepbrother",
+        "es": "hermanastro"
+      },
+      {
+        "en": "stepsister",
+        "es": "hermanastra"
+      },
+      {
+        "en": "half-brother",
+        "es": "medio hermano"
+      },
+      {
+        "en": "half-sister",
+        "es": "media hermana"
+      },
+      {
+        "en": "father-in-law",
+        "es": "suegro"
+      },
+      {
+        "en": "mother-in-law",
+        "es": "suegra"
+      },
+      {
+        "en": "brother-in-law",
+        "es": "cuñado"
+      },
+      {
+        "en": "sister-in-law",
+        "es": "cuñada"
+      },
+      {
+        "en": "godfather",
+        "es": "padrino"
+      },
+      {
+        "en": "godmother",
+        "es": "madrina"
+      },
+      {
+        "en": "relatives",
+        "es": "parientes / familiares"
+      }
     ],
-    quiz: [
-      { q: "Parents and their children living together form a ______.", opts: ["extended family", "nuclear family", "cousin", "uncle"], a: 1 },
-      { q: "Your aunt's or uncle's child is your ______.", opts: ["nephew", "niece", "cousin", "aunt"], a: 2 },
-      { q: "¿Qué significa 'nephew'?", opts: ["sobrina", "primo", "sobrino", "tío"], a: 2 },
-      { q: "Your mother's sister is your ______.", opts: ["uncle", "aunt", "niece", "cousin"], a: 1 },
-      { q: "Grandparents, aunts, uncles, and cousins are part of an ______.", opts: ["nuclear family", "single parent", "extended family", "nephew"], a: 2 },
-      { q: "Your brother's daughter is your ______.", opts: ["niece", "nephew", "cousin", "aunt"], a: 0 },
-      { q: "Your father's brother is your ______.", opts: ["cousin", "uncle", "grandfather", "nephew"], a: 1 },
-      { q: "A family where one parent raises the children is a ______ family.", opts: ["nuclear", "extended", "single parent", "blended"], a: 2 },
-      { q: "¿Cómo se dice 'abuelo' en inglés?", opts: ["grandmother", "uncle", "grandfather", "father"], a: 2 },
-      { q: "Two families joining together after a second marriage form a ______.", opts: ["blended family", "nuclear family", "single parent", "cousin"], a: 0 }
+    "quiz": [
+      {
+        "q": "Parents and their children living together form a ______.",
+        "opts": [
+          "extended family",
+          "nuclear family",
+          "cousin",
+          "uncle"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Your aunt's or uncle's child is your ______.",
+        "opts": [
+          "nephew",
+          "niece",
+          "cousin",
+          "aunt"
+        ],
+        "a": 2
+      },
+      {
+        "q": "¿Qué significa 'nephew'?",
+        "opts": [
+          "sobrina",
+          "primo",
+          "sobrino",
+          "tío"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Your mother's sister is your ______.",
+        "opts": [
+          "uncle",
+          "aunt",
+          "niece",
+          "cousin"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Grandparents, aunts, uncles, and cousins are part of an ______.",
+        "opts": [
+          "nuclear family",
+          "single parent",
+          "extended family",
+          "nephew"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Your brother's daughter is your ______.",
+        "opts": [
+          "niece",
+          "nephew",
+          "cousin",
+          "aunt"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Your father's brother is your ______.",
+        "opts": [
+          "cousin",
+          "uncle",
+          "grandfather",
+          "nephew"
+        ],
+        "a": 1
+      },
+      {
+        "q": "A family where one parent raises the children is a ______ family.",
+        "opts": [
+          "nuclear",
+          "extended",
+          "single parent",
+          "blended"
+        ],
+        "a": 2
+      },
+      {
+        "q": "¿Cómo se dice 'abuelo' en inglés?",
+        "opts": [
+          "grandmother",
+          "uncle",
+          "grandfather",
+          "father"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Two families joining together after a second marriage form a ______.",
+        "opts": [
+          "blended family",
+          "nuclear family",
+          "single parent",
+          "cousin"
+        ],
+        "a": 0
+      }
     ]
   },
   {
-    id: 6,
-    title: "Comparatives and superlatives",
-    vocab: [
-      { en: "taller", es: "más alto" },
-      { en: "tallest", es: "el más alto" },
-      { en: "bigger", es: "más grande" },
-      { en: "biggest", es: "el más grande" },
-      { en: "smaller", es: "más pequeño" },
-      { en: "smallest", es: "el más pequeño" },
-      { en: "faster", es: "más rápido" },
-      { en: "fastest", es: "el más rápido" },
-      { en: "better", es: "mejor" },
-      { en: "best", es: "el mejor" },
-      { en: "worse", es: "peor" },
-      { en: "worst", es: "el peor" },
-      { en: "more expensive", es: "más caro" },
-      { en: "most expensive", es: "el más caro" },
-      { en: "happier", es: "más feliz" }
+    "id": 6,
+    "title": "Comparatives and superlatives",
+    "vocab": [
+      {
+        "en": "taller",
+        "es": "más alto"
+      },
+      {
+        "en": "tallest",
+        "es": "el más alto"
+      },
+      {
+        "en": "shorter",
+        "es": "más bajo / corto"
+      },
+      {
+        "en": "shortest",
+        "es": "el más bajo / corto"
+      },
+      {
+        "en": "bigger",
+        "es": "más grande"
+      },
+      {
+        "en": "biggest",
+        "es": "el más grande"
+      },
+      {
+        "en": "smaller",
+        "es": "más pequeño"
+      },
+      {
+        "en": "smallest",
+        "es": "el más pequeño"
+      },
+      {
+        "en": "faster",
+        "es": "más rápido"
+      },
+      {
+        "en": "fastest",
+        "es": "el más rápido"
+      },
+      {
+        "en": "slower",
+        "es": "más lento"
+      },
+      {
+        "en": "slowest",
+        "es": "el más lento"
+      },
+      {
+        "en": "older",
+        "es": "más viejo / mayor"
+      },
+      {
+        "en": "oldest",
+        "es": "el más viejo / mayor"
+      },
+      {
+        "en": "younger",
+        "es": "más joven"
+      },
+      {
+        "en": "youngest",
+        "es": "el más joven"
+      },
+      {
+        "en": "stronger",
+        "es": "más fuerte"
+      },
+      {
+        "en": "strongest",
+        "es": "el más fuerte"
+      },
+      {
+        "en": "weaker",
+        "es": "más débil"
+      },
+      {
+        "en": "weakest",
+        "es": "el más débil"
+      },
+      {
+        "en": "heavier",
+        "es": "más pesado"
+      },
+      {
+        "en": "heaviest",
+        "es": "el más pesado"
+      },
+      {
+        "en": "lighter",
+        "es": "más liviano"
+      },
+      {
+        "en": "lightest",
+        "es": "el más liviano"
+      },
+      {
+        "en": "hotter",
+        "es": "más caliente"
+      },
+      {
+        "en": "hottest",
+        "es": "el más caliente"
+      },
+      {
+        "en": "colder",
+        "es": "más frío"
+      },
+      {
+        "en": "coldest",
+        "es": "el más frío"
+      },
+      {
+        "en": "longer",
+        "es": "más largo"
+      },
+      {
+        "en": "longest",
+        "es": "el más largo"
+      },
+      {
+        "en": "happier",
+        "es": "más feliz"
+      },
+      {
+        "en": "happiest",
+        "es": "el más feliz"
+      },
+      {
+        "en": "funnier",
+        "es": "más gracioso"
+      },
+      {
+        "en": "funniest",
+        "es": "el más gracioso"
+      },
+      {
+        "en": "easier",
+        "es": "más fácil"
+      },
+      {
+        "en": "easiest",
+        "es": "el más fácil"
+      },
+      {
+        "en": "better",
+        "es": "mejor (irregular)"
+      },
+      {
+        "en": "best",
+        "es": "el mejor (irregular)"
+      },
+      {
+        "en": "worse",
+        "es": "peor (irregular)"
+      },
+      {
+        "en": "worst",
+        "es": "el peor (irregular)"
+      },
+      {
+        "en": "farther",
+        "es": "más lejos (irregular)"
+      },
+      {
+        "en": "farthest",
+        "es": "el más lejos (irregular)"
+      },
+      {
+        "en": "more expensive",
+        "es": "más caro"
+      },
+      {
+        "en": "most expensive",
+        "es": "el más caro"
+      },
+      {
+        "en": "more beautiful",
+        "es": "más hermoso"
+      },
+      {
+        "en": "most beautiful",
+        "es": "el más hermoso"
+      },
+      {
+        "en": "more difficult",
+        "es": "más difícil"
+      },
+      {
+        "en": "most difficult",
+        "es": "el más difícil"
+      },
+      {
+        "en": "more interesting",
+        "es": "más interesante"
+      },
+      {
+        "en": "most interesting",
+        "es": "el más interesante"
+      }
     ],
-    quiz: [
-      { q: "An elephant is ______ than a mouse.", opts: ["big", "bigger", "biggest", "more big"], a: 1 },
-      { q: "Mount Everest is the ______ mountain in the world.", opts: ["tall", "taller", "tallest", "most tall"], a: 2 },
-      { q: "¿Cuál es el comparativo irregular de 'good'?", opts: ["gooder", "more good", "better", "best"], a: 2 },
-      { q: "This phone is ______ than that one.", opts: ["more expensive", "expensiver", "most expensive", "expensive"], a: 0 },
-      { q: "¿Cuál es el superlativo de 'good'?", opts: ["better", "worse", "best", "goodest"], a: 2 },
-      { q: "A cheetah is the ______ land animal.", opts: ["fast", "faster", "fastest", "more fast"], a: 2 },
-      { q: "Today's weather is ______ than yesterday's.", opts: ["bad", "worse", "worst", "badder"], a: 1 },
-      { q: "That was the ______ movie I ever saw. (bad)", opts: ["worse", "worst", "baddest", "better"], a: 1 },
-      { q: "She is ______ today than yesterday. (happy)", opts: ["happyer", "happier", "happiest", "more happy"], a: 1 },
-      { q: "Which car is the ______ in the store?", opts: ["more expensive", "most expensive", "expensivest", "expensive"], a: 1 }
+    "quiz": [
+      {
+        "q": "An elephant is ______ than a mouse.",
+        "opts": [
+          "big",
+          "bigger",
+          "biggest",
+          "more big"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Mount Everest is the ______ mountain in the world.",
+        "opts": [
+          "tall",
+          "taller",
+          "tallest",
+          "most tall"
+        ],
+        "a": 2
+      },
+      {
+        "q": "¿Cuál es el comparativo irregular de 'good'?",
+        "opts": [
+          "gooder",
+          "more good",
+          "better",
+          "best"
+        ],
+        "a": 2
+      },
+      {
+        "q": "This phone is ______ than that one.",
+        "opts": [
+          "more expensive",
+          "expensiver",
+          "most expensive",
+          "expensive"
+        ],
+        "a": 0
+      },
+      {
+        "q": "¿Cuál es el superlativo de 'good'?",
+        "opts": [
+          "better",
+          "worse",
+          "best",
+          "goodest"
+        ],
+        "a": 2
+      },
+      {
+        "q": "A cheetah is the ______ land animal.",
+        "opts": [
+          "fast",
+          "faster",
+          "fastest",
+          "more fast"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Today's weather is ______ than yesterday's.",
+        "opts": [
+          "bad",
+          "worse",
+          "worst",
+          "badder"
+        ],
+        "a": 1
+      },
+      {
+        "q": "That was the ______ movie I ever saw. (bad)",
+        "opts": [
+          "worse",
+          "worst",
+          "baddest",
+          "better"
+        ],
+        "a": 1
+      },
+      {
+        "q": "She is ______ today than yesterday. (happy)",
+        "opts": [
+          "happyer",
+          "happier",
+          "happiest",
+          "more happy"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Which car is the ______ in the store?",
+        "opts": [
+          "more expensive",
+          "most expensive",
+          "expensivest",
+          "expensive"
+        ],
+        "a": 1
+      }
     ]
   },
   {
-    id: 7,
-    title: "Appliances",
-    vocab: [
-      { en: "refrigerator", es: "refrigeradora" },
-      { en: "freezer", es: "congelador" },
-      { en: "blender", es: "licuadora" },
-      { en: "microwave", es: "microondas" },
-      { en: "toaster", es: "tostadora" },
-      { en: "stove", es: "estufa" },
-      { en: "oven", es: "horno" },
-      { en: "washing machine", es: "lavadora" },
-      { en: "dryer", es: "secadora" },
-      { en: "iron", es: "plancha" },
-      { en: "vacuum cleaner", es: "aspiradora" },
-      { en: "coffee maker", es: "cafetera" },
-      { en: "air conditioner", es: "aire acondicionado" },
-      { en: "fan", es: "ventilador" },
-      { en: "dishwasher", es: "lavavajillas" }
+    "id": 7,
+    "title": "Appliances",
+    "vocab": [
+      {
+        "en": "refrigerator",
+        "es": "refrigeradora"
+      },
+      {
+        "en": "fridge",
+        "es": "refri / nevera"
+      },
+      {
+        "en": "freezer",
+        "es": "congelador"
+      },
+      {
+        "en": "stove",
+        "es": "estufa / cocina"
+      },
+      {
+        "en": "oven",
+        "es": "horno"
+      },
+      {
+        "en": "microwave",
+        "es": "microondas"
+      },
+      {
+        "en": "blender",
+        "es": "licuadora"
+      },
+      {
+        "en": "mixer",
+        "es": "batidora"
+      },
+      {
+        "en": "toaster",
+        "es": "tostadora"
+      },
+      {
+        "en": "coffee maker",
+        "es": "cafetera"
+      },
+      {
+        "en": "electric kettle",
+        "es": "hervidor eléctrico"
+      },
+      {
+        "en": "rice cooker",
+        "es": "olla arrocera"
+      },
+      {
+        "en": "dishwasher",
+        "es": "lavavajillas"
+      },
+      {
+        "en": "washing machine",
+        "es": "lavadora"
+      },
+      {
+        "en": "dryer",
+        "es": "secadora de ropa"
+      },
+      {
+        "en": "iron",
+        "es": "plancha"
+      },
+      {
+        "en": "vacuum cleaner",
+        "es": "aspiradora"
+      },
+      {
+        "en": "air conditioner",
+        "es": "aire acondicionado"
+      },
+      {
+        "en": "fan",
+        "es": "ventilador / abanico"
+      },
+      {
+        "en": "heater",
+        "es": "calentador"
+      },
+      {
+        "en": "hair dryer",
+        "es": "secadora de cabello"
+      },
+      {
+        "en": "television",
+        "es": "televisor"
+      },
+      {
+        "en": "radio",
+        "es": "radio"
+      },
+      {
+        "en": "speaker",
+        "es": "parlante / bocina"
+      },
+      {
+        "en": "lamp",
+        "es": "lámpara"
+      },
+      {
+        "en": "juicer",
+        "es": "extractor de jugos"
+      },
+      {
+        "en": "food processor",
+        "es": "procesador de alimentos"
+      },
+      {
+        "en": "waffle maker",
+        "es": "waflera"
+      },
+      {
+        "en": "sandwich maker",
+        "es": "sandwichera"
+      },
+      {
+        "en": "water dispenser",
+        "es": "dispensador de agua"
+      },
+      {
+        "en": "sewing machine",
+        "es": "máquina de coser"
+      },
+      {
+        "en": "air fryer",
+        "es": "freidora de aire"
+      },
+      {
+        "en": "pressure cooker",
+        "es": "olla de presión"
+      },
+      {
+        "en": "range hood",
+        "es": "extractor de humo"
+      }
     ],
-    quiz: [
-      { q: "You use a ______ to keep food cold.", opts: ["oven", "toaster", "refrigerator", "iron"], a: 2 },
-      { q: "Which appliance makes smoothies and juices?", opts: ["blender", "microwave", "washing machine", "oven"], a: 0 },
-      { q: "¿Cómo se dice 'lavadora' en inglés?", opts: ["vacuum cleaner", "washing machine", "toaster", "blender"], a: 1 },
-      { q: "You use an ______ to remove wrinkles from clothes.", opts: ["iron", "oven", "microwave", "blender"], a: 0 },
-      { q: "You heat food quickly in a ______.", opts: ["refrigerator", "microwave", "iron", "toaster"], a: 1 },
-      { q: "You use a ______ to clean carpets and floors.", opts: ["vacuum cleaner", "coffee maker", "fan", "toaster"], a: 0 },
-      { q: "¿Qué aparato prepara café?", opts: ["blender", "coffee maker", "microwave", "stove"], a: 1 },
-      { q: "In summer, we turn on the ______ to cool the room.", opts: ["air conditioner", "oven", "toaster", "iron"], a: 0 },
-      { q: "You toast bread in a ______.", opts: ["freezer", "toaster", "dryer", "dishwasher"], a: 1 },
-      { q: "Which appliance washes dirty plates and cups?", opts: ["washing machine", "dishwasher", "oven", "fan"], a: 1 }
+    "quiz": [
+      {
+        "q": "You use a ______ to keep food cold.",
+        "opts": [
+          "oven",
+          "toaster",
+          "refrigerator",
+          "iron"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Which appliance makes smoothies and juices?",
+        "opts": [
+          "blender",
+          "microwave",
+          "washing machine",
+          "oven"
+        ],
+        "a": 0
+      },
+      {
+        "q": "¿Cómo se dice 'lavadora' en inglés?",
+        "opts": [
+          "vacuum cleaner",
+          "washing machine",
+          "toaster",
+          "blender"
+        ],
+        "a": 1
+      },
+      {
+        "q": "You use an ______ to remove wrinkles from clothes.",
+        "opts": [
+          "iron",
+          "oven",
+          "microwave",
+          "blender"
+        ],
+        "a": 0
+      },
+      {
+        "q": "You heat food quickly in a ______.",
+        "opts": [
+          "refrigerator",
+          "microwave",
+          "iron",
+          "toaster"
+        ],
+        "a": 1
+      },
+      {
+        "q": "You use a ______ to clean carpets and floors.",
+        "opts": [
+          "vacuum cleaner",
+          "coffee maker",
+          "fan",
+          "toaster"
+        ],
+        "a": 0
+      },
+      {
+        "q": "¿Qué aparato prepara café?",
+        "opts": [
+          "blender",
+          "coffee maker",
+          "microwave",
+          "stove"
+        ],
+        "a": 1
+      },
+      {
+        "q": "In summer, we turn on the ______ to cool the room.",
+        "opts": [
+          "air conditioner",
+          "oven",
+          "toaster",
+          "iron"
+        ],
+        "a": 0
+      },
+      {
+        "q": "You toast bread in a ______.",
+        "opts": [
+          "freezer",
+          "toaster",
+          "dryer",
+          "dishwasher"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Which appliance washes dirty plates and cups?",
+        "opts": [
+          "washing machine",
+          "dishwasher",
+          "oven",
+          "fan"
+        ],
+        "a": 1
+      }
     ]
   },
   {
-    id: 8,
-    title: "Containers",
-    vocab: [
-      { en: "bottle", es: "botella" },
-      { en: "can", es: "lata" },
-      { en: "jar", es: "frasco" },
-      { en: "box", es: "caja" },
-      { en: "carton", es: "cartón (de leche/jugo)" },
-      { en: "bag", es: "bolsa" },
-      { en: "cup", es: "taza" },
-      { en: "glass", es: "vaso" },
-      { en: "bowl", es: "tazón" },
-      { en: "plate", es: "plato" },
-      { en: "pack", es: "paquete" },
-      { en: "tube", es: "tubo (de pasta)" },
-      { en: "bucket", es: "cubeta / balde" },
-      { en: "basket", es: "canasta" },
-      { en: "jug", es: "jarra" }
+    "id": 8,
+    "title": "Containers",
+    "vocab": [
+      {
+        "en": "bottle",
+        "es": "botella"
+      },
+      {
+        "en": "can",
+        "es": "lata"
+      },
+      {
+        "en": "tin",
+        "es": "lata (de comida)"
+      },
+      {
+        "en": "jar",
+        "es": "frasco de vidrio"
+      },
+      {
+        "en": "box",
+        "es": "caja"
+      },
+      {
+        "en": "carton",
+        "es": "cartón (de leche/jugo)"
+      },
+      {
+        "en": "bag",
+        "es": "bolsa"
+      },
+      {
+        "en": "sack",
+        "es": "saco / costal"
+      },
+      {
+        "en": "cup",
+        "es": "taza"
+      },
+      {
+        "en": "mug",
+        "es": "tazón grande / jarro"
+      },
+      {
+        "en": "glass",
+        "es": "vaso"
+      },
+      {
+        "en": "bowl",
+        "es": "tazón / plato hondo"
+      },
+      {
+        "en": "plate",
+        "es": "plato"
+      },
+      {
+        "en": "dish",
+        "es": "plato / recipiente"
+      },
+      {
+        "en": "pack",
+        "es": "paquete"
+      },
+      {
+        "en": "packet",
+        "es": "sobre / paquetito"
+      },
+      {
+        "en": "tube",
+        "es": "tubo (de pasta)"
+      },
+      {
+        "en": "tub",
+        "es": "pote (de mantequilla/helado)"
+      },
+      {
+        "en": "bucket",
+        "es": "cubeta / balde"
+      },
+      {
+        "en": "basket",
+        "es": "canasta"
+      },
+      {
+        "en": "jug",
+        "es": "jarra"
+      },
+      {
+        "en": "pitcher",
+        "es": "pichel / jarra"
+      },
+      {
+        "en": "pot",
+        "es": "olla / maceta"
+      },
+      {
+        "en": "pan",
+        "es": "sartén"
+      },
+      {
+        "en": "tray",
+        "es": "bandeja"
+      },
+      {
+        "en": "barrel",
+        "es": "barril"
+      },
+      {
+        "en": "crate",
+        "es": "caja de madera / huacal"
+      },
+      {
+        "en": "case",
+        "es": "estuche / caja"
+      },
+      {
+        "en": "thermos",
+        "es": "termo"
+      },
+      {
+        "en": "flask",
+        "es": "cantimplora / frasco"
+      },
+      {
+        "en": "roll",
+        "es": "rollo"
+      },
+      {
+        "en": "bar",
+        "es": "barra (de jabón/chocolate)"
+      },
+      {
+        "en": "loaf",
+        "es": "pieza/barra (de pan)"
+      },
+      {
+        "en": "slice",
+        "es": "rebanada"
+      },
+      {
+        "en": "spray can",
+        "es": "aerosol"
+      }
     ],
-    quiz: [
-      { q: "A ______ of milk.", opts: ["can", "carton", "jar", "box"], a: 1 },
-      { q: "A ______ of soda.", opts: ["can", "bowl", "box", "cup"], a: 0 },
-      { q: "¿Cuál contenedor se usa comúnmente para mermelada o miel?", opts: ["bag", "jar", "box", "cup"], a: 1 },
-      { q: "A ______ of cereal.", opts: ["bottle", "can", "box", "cup"], a: 2 },
-      { q: "A ______ of water.", opts: ["bottle", "box", "bowl", "jar"], a: 0 },
-      { q: "A ______ of toothpaste.", opts: ["tube", "cup", "plate", "basket"], a: 0 },
-      { q: "A ______ of soup.", opts: ["bowl", "tube", "bucket", "pack"], a: 0 },
-      { q: "A ______ of coffee.", opts: ["jar", "cup", "box", "bucket"], a: 1 },
-      { q: "¿Cómo se dice 'canasta' en inglés?", opts: ["bucket", "basket", "jug", "bag"], a: 1 },
-      { q: "A ______ of potato chips.", opts: ["bag", "bottle", "tube", "cup"], a: 0 }
+    "quiz": [
+      {
+        "q": "A ______ of milk.",
+        "opts": [
+          "can",
+          "carton",
+          "jar",
+          "box"
+        ],
+        "a": 1
+      },
+      {
+        "q": "A ______ of soda.",
+        "opts": [
+          "can",
+          "bowl",
+          "box",
+          "cup"
+        ],
+        "a": 0
+      },
+      {
+        "q": "¿Cuál contenedor se usa comúnmente para mermelada o miel?",
+        "opts": [
+          "bag",
+          "jar",
+          "box",
+          "cup"
+        ],
+        "a": 1
+      },
+      {
+        "q": "A ______ of cereal.",
+        "opts": [
+          "bottle",
+          "can",
+          "box",
+          "cup"
+        ],
+        "a": 2
+      },
+      {
+        "q": "A ______ of water.",
+        "opts": [
+          "bottle",
+          "box",
+          "bowl",
+          "jar"
+        ],
+        "a": 0
+      },
+      {
+        "q": "A ______ of toothpaste.",
+        "opts": [
+          "tube",
+          "cup",
+          "plate",
+          "basket"
+        ],
+        "a": 0
+      },
+      {
+        "q": "A ______ of soup.",
+        "opts": [
+          "bowl",
+          "tube",
+          "bucket",
+          "pack"
+        ],
+        "a": 0
+      },
+      {
+        "q": "A ______ of coffee.",
+        "opts": [
+          "jar",
+          "cup",
+          "box",
+          "bucket"
+        ],
+        "a": 1
+      },
+      {
+        "q": "¿Cómo se dice 'canasta' en inglés?",
+        "opts": [
+          "bucket",
+          "basket",
+          "jug",
+          "bag"
+        ],
+        "a": 1
+      },
+      {
+        "q": "A ______ of potato chips.",
+        "opts": [
+          "bag",
+          "bottle",
+          "tube",
+          "cup"
+        ],
+        "a": 0
+      }
     ]
   },
   {
-    id: 9,
-    title: "Cooking verbs",
-    vocab: [
-      { en: "boil", es: "hervir" },
-      { en: "fry", es: "freír" },
-      { en: "bake", es: "hornear" },
-      { en: "roast", es: "asar al horno" },
-      { en: "grill", es: "asar a la parrilla" },
-      { en: "chop", es: "picar" },
-      { en: "slice", es: "rebanar" },
-      { en: "peel", es: "pelar" },
-      { en: "mix", es: "mezclar" },
-      { en: "stir", es: "revolver" },
-      { en: "pour", es: "verter / servir" },
-      { en: "grate", es: "rallar" },
-      { en: "add", es: "agregar" },
-      { en: "taste", es: "probar" },
-      { en: "serve", es: "servir (en la mesa)" }
+    "id": 9,
+    "title": "Cooking verbs",
+    "vocab": [
+      {
+        "en": "boil",
+        "es": "hervir"
+      },
+      {
+        "en": "simmer",
+        "es": "cocinar a fuego lento"
+      },
+      {
+        "en": "fry",
+        "es": "freír"
+      },
+      {
+        "en": "deep-fry",
+        "es": "freír en abundante aceite"
+      },
+      {
+        "en": "saute",
+        "es": "saltear"
+      },
+      {
+        "en": "bake",
+        "es": "hornear"
+      },
+      {
+        "en": "roast",
+        "es": "asar al horno"
+      },
+      {
+        "en": "grill",
+        "es": "asar a la parrilla"
+      },
+      {
+        "en": "steam",
+        "es": "cocinar al vapor"
+      },
+      {
+        "en": "toast",
+        "es": "tostar"
+      },
+      {
+        "en": "melt",
+        "es": "derretir"
+      },
+      {
+        "en": "freeze",
+        "es": "congelar"
+      },
+      {
+        "en": "chop",
+        "es": "picar"
+      },
+      {
+        "en": "dice",
+        "es": "cortar en cubitos"
+      },
+      {
+        "en": "mince",
+        "es": "picar muy fino"
+      },
+      {
+        "en": "slice",
+        "es": "rebanar"
+      },
+      {
+        "en": "cut",
+        "es": "cortar"
+      },
+      {
+        "en": "peel",
+        "es": "pelar"
+      },
+      {
+        "en": "grate",
+        "es": "rallar"
+      },
+      {
+        "en": "crush",
+        "es": "triturar / machacar"
+      },
+      {
+        "en": "mash",
+        "es": "hacer puré"
+      },
+      {
+        "en": "squeeze",
+        "es": "exprimir"
+      },
+      {
+        "en": "mix",
+        "es": "mezclar"
+      },
+      {
+        "en": "stir",
+        "es": "revolver"
+      },
+      {
+        "en": "whisk",
+        "es": "batir (con batidor)"
+      },
+      {
+        "en": "beat",
+        "es": "batir (huevos/mezcla)"
+      },
+      {
+        "en": "blend",
+        "es": "licuar"
+      },
+      {
+        "en": "knead",
+        "es": "amasar"
+      },
+      {
+        "en": "roll out",
+        "es": "extender masa"
+      },
+      {
+        "en": "pour",
+        "es": "verter / servir líquido"
+      },
+      {
+        "en": "drain",
+        "es": "escurrir / colar"
+      },
+      {
+        "en": "rinse",
+        "es": "enjuagar"
+      },
+      {
+        "en": "wash",
+        "es": "lavar"
+      },
+      {
+        "en": "add",
+        "es": "agregar"
+      },
+      {
+        "en": "season",
+        "es": "sazonar"
+      },
+      {
+        "en": "sprinkle",
+        "es": "espolvorear"
+      },
+      {
+        "en": "spread",
+        "es": "untar / esparcir"
+      },
+      {
+        "en": "taste",
+        "es": "probar"
+      },
+      {
+        "en": "serve",
+        "es": "servir"
+      },
+      {
+        "en": "measure",
+        "es": "medir"
+      },
+      {
+        "en": "weigh",
+        "es": "pesar"
+      }
     ],
-    quiz: [
-      { q: "To cook a cake in the oven is to ______.", opts: ["boil", "fry", "bake", "peel"], a: 2 },
-      { q: "To remove the skin from a banana or potato is to ______.", opts: ["chop", "peel", "mix", "pour"], a: 1 },
-      { q: "¿Qué significa 'boil'?", opts: ["freír", "picar", "hervir", "hornear"], a: 2 },
-      { q: "To cook eggs in hot oil is to ______.", opts: ["fry", "slice", "peel", "bake"], a: 0 },
-      { q: "Use a spoon to ______ the ingredients together.", opts: ["chop", "mix", "peel", "slice"], a: 1 },
-      { q: "To cut cheese into tiny pieces with a grater is to ______.", opts: ["grate", "grill", "pour", "boil"], a: 0 },
-      { q: "To cook meat over fire on a barbecue is to ______.", opts: ["bake", "grill", "peel", "stir"], a: 1 },
-      { q: "¿Qué significa 'slice'?", opts: ["rebanar", "mezclar", "servir", "agregar"], a: 0 },
-      { q: "Before serving, ______ the soup to check the salt.", opts: ["peel", "taste", "fry", "chop"], a: 1 },
-      { q: "To move a liquid gently in a circle with a spoon is to ______.", opts: ["stir", "slice", "bake", "grate"], a: 0 }
+    "quiz": [
+      {
+        "q": "To cook a cake in the oven is to ______.",
+        "opts": [
+          "boil",
+          "fry",
+          "bake",
+          "peel"
+        ],
+        "a": 2
+      },
+      {
+        "q": "To remove the skin from a banana or potato is to ______.",
+        "opts": [
+          "chop",
+          "peel",
+          "mix",
+          "pour"
+        ],
+        "a": 1
+      },
+      {
+        "q": "¿Qué significa 'boil'?",
+        "opts": [
+          "freír",
+          "picar",
+          "hervir",
+          "hornear"
+        ],
+        "a": 2
+      },
+      {
+        "q": "To cook eggs in hot oil is to ______.",
+        "opts": [
+          "fry",
+          "slice",
+          "peel",
+          "bake"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Use a spoon to ______ the ingredients together.",
+        "opts": [
+          "chop",
+          "mix",
+          "peel",
+          "slice"
+        ],
+        "a": 1
+      },
+      {
+        "q": "To cut cheese into tiny pieces with a grater is to ______.",
+        "opts": [
+          "grate",
+          "grill",
+          "pour",
+          "boil"
+        ],
+        "a": 0
+      },
+      {
+        "q": "To cook meat over fire on a barbecue is to ______.",
+        "opts": [
+          "bake",
+          "grill",
+          "peel",
+          "stir"
+        ],
+        "a": 1
+      },
+      {
+        "q": "¿Qué significa 'slice'?",
+        "opts": [
+          "rebanar",
+          "mezclar",
+          "servir",
+          "agregar"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Before serving, ______ the soup to check the salt.",
+        "opts": [
+          "peel",
+          "taste",
+          "fry",
+          "chop"
+        ],
+        "a": 1
+      },
+      {
+        "q": "To move a liquid gently in a circle with a spoon is to ______.",
+        "opts": [
+          "stir",
+          "slice",
+          "bake",
+          "grate"
+        ],
+        "a": 0
+      }
     ]
   },
   {
-    id: 10,
-    title: "Holidays and celebrations",
-    vocab: [
-      { en: "Christmas", es: "Navidad" },
-      { en: "Easter", es: "Pascua / Semana Santa" },
-      { en: "New Year", es: "Año Nuevo" },
-      { en: "Independence Day", es: "Día de la Independencia" },
-      { en: "birthday", es: "cumpleaños" },
-      { en: "Mother's Day", es: "Día de las Madres" },
-      { en: "Father's Day", es: "Día del Padre" },
-      { en: "Valentine's Day", es: "San Valentín" },
-      { en: "fireworks", es: "fuegos artificiales" },
-      { en: "parade", es: "desfile" },
-      { en: "gift", es: "regalo" },
-      { en: "candle", es: "vela" },
-      { en: "balloon", es: "globo" },
-      { en: "party", es: "fiesta" },
-      { en: "decoration", es: "decoración" }
+    "id": 10,
+    "title": "Holidays and celebrations",
+    "vocab": [
+      {
+        "en": "Christmas",
+        "es": "Navidad"
+      },
+      {
+        "en": "Christmas Eve",
+        "es": "Nochebuena"
+      },
+      {
+        "en": "Christmas tree",
+        "es": "árbol de Navidad"
+      },
+      {
+        "en": "New Year",
+        "es": "Año Nuevo"
+      },
+      {
+        "en": "New Year's Eve",
+        "es": "Víspera de Año Nuevo"
+      },
+      {
+        "en": "Easter",
+        "es": "Pascua / Semana Santa"
+      },
+      {
+        "en": "Holy Week",
+        "es": "Semana Santa"
+      },
+      {
+        "en": "Independence Day",
+        "es": "Día de la Independencia"
+      },
+      {
+        "en": "Labor Day",
+        "es": "Día del Trabajador"
+      },
+      {
+        "en": "Mother's Day",
+        "es": "Día de las Madres"
+      },
+      {
+        "en": "Father's Day",
+        "es": "Día del Padre"
+      },
+      {
+        "en": "Children's Day",
+        "es": "Día del Niño"
+      },
+      {
+        "en": "Teacher's Day",
+        "es": "Día del Maestro"
+      },
+      {
+        "en": "Valentine's Day",
+        "es": "San Valentín"
+      },
+      {
+        "en": "Halloween",
+        "es": "Noche de Brujas"
+      },
+      {
+        "en": "Thanksgiving",
+        "es": "Día de Acción de Gracias"
+      },
+      {
+        "en": "birthday",
+        "es": "cumpleaños"
+      },
+      {
+        "en": "anniversary",
+        "es": "aniversario"
+      },
+      {
+        "en": "wedding",
+        "es": "boda"
+      },
+      {
+        "en": "graduation",
+        "es": "graduación"
+      },
+      {
+        "en": "baby shower",
+        "es": "fiesta de nacimiento"
+      },
+      {
+        "en": "carnival",
+        "es": "carnaval"
+      },
+      {
+        "en": "festival",
+        "es": "festival"
+      },
+      {
+        "en": "parade",
+        "es": "desfile"
+      },
+      {
+        "en": "fireworks",
+        "es": "fuegos artificiales"
+      },
+      {
+        "en": "party",
+        "es": "fiesta"
+      },
+      {
+        "en": "gift",
+        "es": "regalo"
+      },
+      {
+        "en": "present",
+        "es": "obsequio / regalo"
+      },
+      {
+        "en": "cake",
+        "es": "pastel / queque"
+      },
+      {
+        "en": "candle",
+        "es": "vela"
+      },
+      {
+        "en": "balloon",
+        "es": "globo"
+      },
+      {
+        "en": "confetti",
+        "es": "confeti"
+      },
+      {
+        "en": "pinata",
+        "es": "piñata"
+      },
+      {
+        "en": "decoration",
+        "es": "decoración"
+      },
+      {
+        "en": "costume",
+        "es": "disfraz"
+      },
+      {
+        "en": "invitation",
+        "es": "invitación"
+      },
+      {
+        "en": "guest",
+        "es": "invitado"
+      },
+      {
+        "en": "card",
+        "es": "tarjeta"
+      },
+      {
+        "en": "music",
+        "es": "música"
+      },
+      {
+        "en": "dance",
+        "es": "bailar"
+      }
     ],
-    quiz: [
-      { q: "People celebrate ______ on December 25th.", opts: ["Easter", "Christmas", "New Year", "Mother's Day"], a: 1 },
-      { q: "At midnight on December 31st, we celebrate ______.", opts: ["New Year", "Easter", "Christmas", "birthday"], a: 0 },
-      { q: "¿Qué significa 'fireworks'?", opts: ["desfile", "fuegos artificiales", "regalo", "fiesta"], a: 1 },
-      { q: "A colorful march of bands and floats in the street is a ______.", opts: ["birthday", "holiday", "parade", "gift"], a: 2 },
-      { q: "¿Cómo se dice 'Día de la Independencia' en inglés?", opts: ["Mother's Day", "New Year", "Independence Day", "Easter"], a: 2 },
-      { q: "On your birthday, you blow out the ______ on the cake.", opts: ["balloons", "candles", "gifts", "fireworks"], a: 1 },
-      { q: "On February 14th, people celebrate ______.", opts: ["Valentine's Day", "Father's Day", "Easter", "Christmas"], a: 0 },
-      { q: "¿Qué significa 'gift'?", opts: ["vela", "globo", "regalo", "desfile"], a: 2 },
-      { q: "We hang colorful ______ for the party.", opts: ["decorations", "candles", "parades", "holidays"], a: 0 },
-      { q: "¿Cómo se dice 'globo' en inglés?", opts: ["candle", "balloon", "gift", "party"], a: 1 }
+    "quiz": [
+      {
+        "q": "People celebrate ______ on December 25th.",
+        "opts": [
+          "Easter",
+          "Christmas",
+          "New Year",
+          "Mother's Day"
+        ],
+        "a": 1
+      },
+      {
+        "q": "At midnight on December 31st, we celebrate ______.",
+        "opts": [
+          "New Year",
+          "Easter",
+          "Christmas",
+          "birthday"
+        ],
+        "a": 0
+      },
+      {
+        "q": "¿Qué significa 'fireworks'?",
+        "opts": [
+          "desfile",
+          "fuegos artificiales",
+          "regalo",
+          "fiesta"
+        ],
+        "a": 1
+      },
+      {
+        "q": "A colorful march of bands and floats in the street is a ______.",
+        "opts": [
+          "birthday",
+          "holiday",
+          "parade",
+          "gift"
+        ],
+        "a": 2
+      },
+      {
+        "q": "¿Cómo se dice 'Día de la Independencia' en inglés?",
+        "opts": [
+          "Mother's Day",
+          "New Year",
+          "Independence Day",
+          "Easter"
+        ],
+        "a": 2
+      },
+      {
+        "q": "On your birthday, you blow out the ______ on the cake.",
+        "opts": [
+          "balloons",
+          "candles",
+          "gifts",
+          "fireworks"
+        ],
+        "a": 1
+      },
+      {
+        "q": "On February 14th, people celebrate ______.",
+        "opts": [
+          "Valentine's Day",
+          "Father's Day",
+          "Easter",
+          "Christmas"
+        ],
+        "a": 0
+      },
+      {
+        "q": "¿Qué significa 'gift'?",
+        "opts": [
+          "vela",
+          "globo",
+          "regalo",
+          "desfile"
+        ],
+        "a": 2
+      },
+      {
+        "q": "We hang colorful ______ for the party.",
+        "opts": [
+          "decorations",
+          "candles",
+          "parades",
+          "holidays"
+        ],
+        "a": 0
+      },
+      {
+        "q": "¿Cómo se dice 'globo' en inglés?",
+        "opts": [
+          "candle",
+          "balloon",
+          "gift",
+          "party"
+        ],
+        "a": 1
+      }
     ]
   },
   {
-    id: 11,
-    title: "Many and much",
-    vocab: [
-      { en: "many", es: "muchos/as (contables)" },
-      { en: "much", es: "mucho/a (incontables)" },
-      { en: "how many", es: "cuántos/as (contables)" },
-      { en: "how much", es: "cuánto/a (incontables)" },
-      { en: "sugar", es: "azúcar (incontable)" },
-      { en: "water", es: "agua (incontable)" },
-      { en: "milk", es: "leche (incontable)" },
-      { en: "rice", es: "arroz (incontable)" },
-      { en: "money", es: "dinero (incontable)" },
-      { en: "time", es: "tiempo (incontable)" },
-      { en: "apples", es: "manzanas (contable)" },
-      { en: "books", es: "libros (contable)" },
-      { en: "pencils", es: "lápices (contable)" },
-      { en: "chairs", es: "sillas (contable)" },
-      { en: "friends", es: "amigos (contable)" }
+    "id": 11,
+    "title": "Many and much",
+    "vocab": [
+      {
+        "en": "many",
+        "es": "muchos/as (contables)"
+      },
+      {
+        "en": "much",
+        "es": "mucho/a (incontables)"
+      },
+      {
+        "en": "how many",
+        "es": "cuántos/as (contables)"
+      },
+      {
+        "en": "how much",
+        "es": "cuánto/a (incontables)"
+      },
+      {
+        "en": "a lot of",
+        "es": "mucho/s (ambos)"
+      },
+      {
+        "en": "too many",
+        "es": "demasiados/as (contables)"
+      },
+      {
+        "en": "too much",
+        "es": "demasiado/a (incontables)"
+      },
+      {
+        "en": "countable",
+        "es": "contable"
+      },
+      {
+        "en": "uncountable",
+        "es": "incontable"
+      },
+      {
+        "en": "sugar",
+        "es": "azúcar (incontable)"
+      },
+      {
+        "en": "salt",
+        "es": "sal (incontable)"
+      },
+      {
+        "en": "water",
+        "es": "agua (incontable)"
+      },
+      {
+        "en": "milk",
+        "es": "leche (incontable)"
+      },
+      {
+        "en": "juice",
+        "es": "jugo (incontable)"
+      },
+      {
+        "en": "coffee",
+        "es": "café (incontable)"
+      },
+      {
+        "en": "tea",
+        "es": "té (incontable)"
+      },
+      {
+        "en": "rice",
+        "es": "arroz (incontable)"
+      },
+      {
+        "en": "flour",
+        "es": "harina (incontable)"
+      },
+      {
+        "en": "bread",
+        "es": "pan (incontable)"
+      },
+      {
+        "en": "cheese",
+        "es": "queso (incontable)"
+      },
+      {
+        "en": "butter",
+        "es": "mantequilla (incontable)"
+      },
+      {
+        "en": "oil",
+        "es": "aceite (incontable)"
+      },
+      {
+        "en": "money",
+        "es": "dinero (incontable)"
+      },
+      {
+        "en": "time",
+        "es": "tiempo (incontable)"
+      },
+      {
+        "en": "sand",
+        "es": "arena (incontable)"
+      },
+      {
+        "en": "rain",
+        "es": "lluvia (incontable)"
+      },
+      {
+        "en": "apples",
+        "es": "manzanas (contable)"
+      },
+      {
+        "en": "bananas",
+        "es": "bananos (contable)"
+      },
+      {
+        "en": "oranges",
+        "es": "naranjas (contable)"
+      },
+      {
+        "en": "eggs",
+        "es": "huevos (contable)"
+      },
+      {
+        "en": "cookies",
+        "es": "galletas (contable)"
+      },
+      {
+        "en": "books",
+        "es": "libros (contable)"
+      },
+      {
+        "en": "pencils",
+        "es": "lápices (contable)"
+      },
+      {
+        "en": "chairs",
+        "es": "sillas (contable)"
+      },
+      {
+        "en": "cars",
+        "es": "carros (contable)"
+      },
+      {
+        "en": "friends",
+        "es": "amigos (contable)"
+      },
+      {
+        "en": "students",
+        "es": "estudiantes (contable)"
+      },
+      {
+        "en": "days",
+        "es": "días (contable)"
+      }
     ],
-    quiz: [
-      { q: "How ______ apples are in the basket?", opts: ["much", "many", "sugar", "water"], a: 1 },
-      { q: "How ______ water do you drink every day?", opts: ["many", "much", "apples", "books"], a: 1 },
-      { q: "There isn't ______ sugar left in the jar.", opts: ["many", "much", "books", "how many"], a: 1 },
-      { q: "¿Cuál se usa con sustantivos contables en plural?", opts: ["much", "many", "how much", "water"], a: 1 },
-      { q: "She has ______ friends at school.", opts: ["much", "many", "how much", "sugar"], a: 1 },
-      { q: "How ______ money does that book cost?", opts: ["many", "much", "pencils", "chairs"], a: 1 },
-      { q: "How ______ pencils are in your pencil case?", opts: ["much", "many", "milk", "rice"], a: 1 },
-      { q: "We don't have ______ time before the bus leaves.", opts: ["many", "much", "friends", "apples"], a: 1 },
-      { q: "How ______ milk do we need for the cake?", opts: ["many", "much", "books", "chairs"], a: 1 },
-      { q: "Are there ______ chairs in the classroom?", opts: ["much", "many", "water", "time"], a: 1 }
+    "quiz": [
+      {
+        "q": "How ______ apples are in the basket?",
+        "opts": [
+          "much",
+          "many",
+          "sugar",
+          "water"
+        ],
+        "a": 1
+      },
+      {
+        "q": "How ______ water do you drink every day?",
+        "opts": [
+          "many",
+          "much",
+          "apples",
+          "books"
+        ],
+        "a": 1
+      },
+      {
+        "q": "There isn't ______ sugar left in the jar.",
+        "opts": [
+          "many",
+          "much",
+          "books",
+          "how many"
+        ],
+        "a": 1
+      },
+      {
+        "q": "¿Cuál se usa con sustantivos contables en plural?",
+        "opts": [
+          "much",
+          "many",
+          "how much",
+          "water"
+        ],
+        "a": 1
+      },
+      {
+        "q": "She has ______ friends at school.",
+        "opts": [
+          "much",
+          "many",
+          "how much",
+          "sugar"
+        ],
+        "a": 1
+      },
+      {
+        "q": "How ______ money does that book cost?",
+        "opts": [
+          "many",
+          "much",
+          "pencils",
+          "chairs"
+        ],
+        "a": 1
+      },
+      {
+        "q": "How ______ pencils are in your pencil case?",
+        "opts": [
+          "much",
+          "many",
+          "milk",
+          "rice"
+        ],
+        "a": 1
+      },
+      {
+        "q": "We don't have ______ time before the bus leaves.",
+        "opts": [
+          "many",
+          "much",
+          "friends",
+          "apples"
+        ],
+        "a": 1
+      },
+      {
+        "q": "How ______ milk do we need for the cake?",
+        "opts": [
+          "many",
+          "much",
+          "books",
+          "chairs"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Are there ______ chairs in the classroom?",
+        "opts": [
+          "much",
+          "many",
+          "water",
+          "time"
+        ],
+        "a": 1
+      }
     ]
   },
   {
-    id: 12,
-    title: "Animals",
-    vocab: [
-      { en: "lion", es: "león" },
-      { en: "elephant", es: "elefante" },
-      { en: "giraffe", es: "jirafa" },
-      { en: "zebra", es: "cebra" },
-      { en: "monkey", es: "mono" },
-      { en: "tiger", es: "tigre" },
-      { en: "dolphin", es: "delfín" },
-      { en: "whale", es: "ballena" },
-      { en: "shark", es: "tiburón" },
-      { en: "eagle", es: "águila" },
-      { en: "penguin", es: "pingüino" },
-      { en: "turtle", es: "tortuga" },
-      { en: "crocodile", es: "cocodrilo" },
-      { en: "butterfly", es: "mariposa" },
-      { en: "kangaroo", es: "canguro" }
+    "id": 12,
+    "title": "Animals",
+    "vocab": [
+      {
+        "en": "dog",
+        "es": "perro"
+      },
+      {
+        "en": "cat",
+        "es": "gato"
+      },
+      {
+        "en": "rabbit",
+        "es": "conejo"
+      },
+      {
+        "en": "hamster",
+        "es": "hámster"
+      },
+      {
+        "en": "bird",
+        "es": "pájaro"
+      },
+      {
+        "en": "fish",
+        "es": "pez"
+      },
+      {
+        "en": "cow",
+        "es": "vaca"
+      },
+      {
+        "en": "pig",
+        "es": "cerdo"
+      },
+      {
+        "en": "horse",
+        "es": "caballo"
+      },
+      {
+        "en": "sheep",
+        "es": "oveja"
+      },
+      {
+        "en": "goat",
+        "es": "cabra"
+      },
+      {
+        "en": "chicken",
+        "es": "pollo / gallina"
+      },
+      {
+        "en": "rooster",
+        "es": "gallo"
+      },
+      {
+        "en": "duck",
+        "es": "pato"
+      },
+      {
+        "en": "turkey",
+        "es": "pavo"
+      },
+      {
+        "en": "donkey",
+        "es": "burro"
+      },
+      {
+        "en": "lion",
+        "es": "león"
+      },
+      {
+        "en": "tiger",
+        "es": "tigre"
+      },
+      {
+        "en": "leopard",
+        "es": "leopardo"
+      },
+      {
+        "en": "cheetah",
+        "es": "guepardo"
+      },
+      {
+        "en": "elephant",
+        "es": "elefante"
+      },
+      {
+        "en": "giraffe",
+        "es": "jirafa"
+      },
+      {
+        "en": "zebra",
+        "es": "cebra"
+      },
+      {
+        "en": "hippo",
+        "es": "hipopótamo"
+      },
+      {
+        "en": "rhino",
+        "es": "rinoceronte"
+      },
+      {
+        "en": "monkey",
+        "es": "mono"
+      },
+      {
+        "en": "gorilla",
+        "es": "gorila"
+      },
+      {
+        "en": "bear",
+        "es": "oso"
+      },
+      {
+        "en": "panda",
+        "es": "panda"
+      },
+      {
+        "en": "wolf",
+        "es": "lobo"
+      },
+      {
+        "en": "fox",
+        "es": "zorro"
+      },
+      {
+        "en": "deer",
+        "es": "venado / ciervo"
+      },
+      {
+        "en": "kangaroo",
+        "es": "canguro"
+      },
+      {
+        "en": "koala",
+        "es": "koala"
+      },
+      {
+        "en": "eagle",
+        "es": "águila"
+      },
+      {
+        "en": "owl",
+        "es": "búho"
+      },
+      {
+        "en": "parrot",
+        "es": "loro"
+      },
+      {
+        "en": "penguin",
+        "es": "pingüino"
+      },
+      {
+        "en": "flamingo",
+        "es": "flamenco"
+      },
+      {
+        "en": "dolphin",
+        "es": "delfín"
+      },
+      {
+        "en": "whale",
+        "es": "ballena"
+      },
+      {
+        "en": "shark",
+        "es": "tiburón"
+      },
+      {
+        "en": "octopus",
+        "es": "pulpo"
+      },
+      {
+        "en": "jellyfish",
+        "es": "medusa"
+      },
+      {
+        "en": "crab",
+        "es": "cangrejo"
+      },
+      {
+        "en": "starfish",
+        "es": "estrella de mar"
+      },
+      {
+        "en": "turtle",
+        "es": "tortuga"
+      },
+      {
+        "en": "crocodile",
+        "es": "cocodrilo"
+      },
+      {
+        "en": "snake",
+        "es": "serpiente"
+      },
+      {
+        "en": "frog",
+        "es": "rana"
+      },
+      {
+        "en": "lizard",
+        "es": "lagartija"
+      },
+      {
+        "en": "butterfly",
+        "es": "mariposa"
+      },
+      {
+        "en": "bee",
+        "es": "abeja"
+      },
+      {
+        "en": "ant",
+        "es": "hormiga"
+      },
+      {
+        "en": "spider",
+        "es": "araña"
+      },
+      {
+        "en": "ladybug",
+        "es": "mariquita"
+      }
     ],
-    quiz: [
-      { q: "Which animal is the tallest land animal with a long neck?", opts: ["lion", "giraffe", "turtle", "eagle"], a: 1 },
-      { q: "A ______ is a smart mammal that lives in the ocean.", opts: ["dolphin", "eagle", "lion", "butterfly"], a: 0 },
-      { q: "¿Cómo se dice 'águila' en inglés?", opts: ["shark", "turtle", "eagle", "dolphin"], a: 2 },
-      { q: "Which animal moves slowly and carries a shell?", opts: ["lion", "turtle", "giraffe", "shark"], a: 1 },
-      { q: "A colorful insect that starts as a caterpillar is a ______.", opts: ["butterfly", "eagle", "dolphin", "turtle"], a: 0 },
-      { q: "Which animal has black and white stripes?", opts: ["zebra", "lion", "elephant", "eagle"], a: 0 },
-      { q: "The largest animal in the ocean is the ______.", opts: ["shark", "penguin", "whale", "dolphin"], a: 2 },
-      { q: "Which bird cannot fly and lives in very cold places?", opts: ["eagle", "penguin", "butterfly", "monkey"], a: 1 },
-      { q: "Which animal jumps on two legs and carries its baby in a pouch?", opts: ["kangaroo", "crocodile", "tiger", "turtle"], a: 0 },
-      { q: "Which large reptile lives in rivers and has sharp teeth?", opts: ["giraffe", "crocodile", "whale", "zebra"], a: 1 }
+    "quiz": [
+      {
+        "q": "Which animal is the tallest land animal with a long neck?",
+        "opts": [
+          "lion",
+          "giraffe",
+          "turtle",
+          "eagle"
+        ],
+        "a": 1
+      },
+      {
+        "q": "A ______ is a smart mammal that lives in the ocean.",
+        "opts": [
+          "dolphin",
+          "eagle",
+          "lion",
+          "butterfly"
+        ],
+        "a": 0
+      },
+      {
+        "q": "¿Cómo se dice 'águila' en inglés?",
+        "opts": [
+          "shark",
+          "turtle",
+          "eagle",
+          "dolphin"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Which animal moves slowly and carries a shell?",
+        "opts": [
+          "lion",
+          "turtle",
+          "giraffe",
+          "shark"
+        ],
+        "a": 1
+      },
+      {
+        "q": "A colorful insect that starts as a caterpillar is a ______.",
+        "opts": [
+          "butterfly",
+          "eagle",
+          "dolphin",
+          "turtle"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Which animal has black and white stripes?",
+        "opts": [
+          "zebra",
+          "lion",
+          "elephant",
+          "eagle"
+        ],
+        "a": 0
+      },
+      {
+        "q": "The largest animal in the ocean is the ______.",
+        "opts": [
+          "shark",
+          "penguin",
+          "whale",
+          "dolphin"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Which bird cannot fly and lives in very cold places?",
+        "opts": [
+          "eagle",
+          "penguin",
+          "butterfly",
+          "monkey"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Which animal jumps on two legs and carries its baby in a pouch?",
+        "opts": [
+          "kangaroo",
+          "crocodile",
+          "tiger",
+          "turtle"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Which large reptile lives in rivers and has sharp teeth?",
+        "opts": [
+          "giraffe",
+          "crocodile",
+          "whale",
+          "zebra"
+        ],
+        "a": 1
+      }
     ]
   }
 ];
 
-const STORAGE_KEY = "eng6_progress_v2";
+const STORAGE_KEY = "eng6_progress_v3";
 let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
   studentName: "",
   topics: {}
@@ -990,6 +3891,7 @@ function goHome() {
 function openTopic(id) {
   activeTopic = TOPICS.find(t => t.id === id);
   document.getElementById("active-topic-title").textContent = `Tema ${activeTopic.id}: ${activeTopic.title}`;
+  document.getElementById("vocab-search").value = "";
   showView("topic-view");
   renderVocab();
   initSpell();
@@ -1017,9 +3919,14 @@ function speak(text) {
 }
 
 function renderVocab() {
+  const query = (document.getElementById("vocab-search").value || "").toLowerCase().trim();
   const list = document.getElementById("vocab-list");
   list.innerHTML = "";
-  activeTopic.vocab.forEach(item => {
+  const filtered = activeTopic.vocab.filter(item =>
+    !query || item.en.toLowerCase().includes(query) || item.es.toLowerCase().includes(query)
+  );
+  document.getElementById("vocab-count").textContent = `Mostrando ${filtered.length} de ${activeTopic.vocab.length} palabras. Toca 🔊 para escuchar la pronunciación.`;
+  filtered.forEach(item => {
     const el = document.createElement("div");
     el.className = "vocab-item";
     el.innerHTML = `
@@ -1027,7 +3934,7 @@ function renderVocab() {
         <div class="vocab-en">${item.en}</div>
         <div class="vocab-es">${item.es}</div>
       </div>
-      <button class="speak-btn" title="Escuchar" onclick="speak('${item.en.replace(/'/g, "\\'")}')">🔊</button>
+      <button class="speak-btn" title="Escuchar" onclick="speak('${item.en.replace(/'/g, "\'")}')">🔊</button>
     `;
     list.appendChild(el);
   });
@@ -1049,7 +3956,7 @@ function loadSpellWord() {
   document.getElementById("spell-feedback").className = "feedback";
 
   const target = item.en.toLowerCase();
-  const letters = target.replace(/[^a-z']/g, "").split("");
+  const letters = target.replace(/[^a-z'-]/g, "").split("");
   spellLetters = letters.map((ch, idx) => ({ ch, id: idx }));
   for (let i = spellLetters.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -1107,19 +4014,12 @@ function renderSpellUI() {
   });
 }
 
-function speakCurrentSpell() {
-  speak(activeTopic.vocab[spellIdx].en);
-}
-
-function clearSpell() {
-  spellChosen = [];
-  document.getElementById("spell-feedback").textContent = "";
-  renderSpellUI();
-}
+function speakCurrentSpell() { speak(activeTopic.vocab[spellIdx].en); }
+function clearSpell() { spellChosen = []; document.getElementById("spell-feedback").textContent = ""; renderSpellUI(); }
 
 function checkSpell() {
   const item = activeTopic.vocab[spellIdx];
-  const expected = item.en.toLowerCase().replace(/[^a-z']/g, "");
+  const expected = item.en.toLowerCase().replace(/[^a-z'-]/g, "");
   const got = spellChosen.map(c => c.ch).join("");
   const fb = document.getElementById("spell-feedback");
   if (got === expected) {
@@ -1136,6 +4036,13 @@ function checkSpell() {
   } else {
     fb.textContent = `Aún no. La respuesta correcta es "${item.en}".`;
     fb.className = "feedback err";
+  }
+}
+
+function prevSpell() {
+  if (spellIdx > 0) {
+    spellIdx--;
+    loadSpellWord();
   }
 }
 
