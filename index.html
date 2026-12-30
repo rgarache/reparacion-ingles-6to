@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reparación de Inglés — 6to Grado (12 Temas)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #0f766e;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warning: #d97706;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #1e40af);
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(30, 64, 175, 0.25);
+    }
+    header h1 { font-size: 1.25rem; font-weight: 700; }
+    header p { font-size: 0.85rem; opacity: 0.9; margin-top: 2px; }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .progress-bar-wrap {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      background: var(--success);
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px;
+    }
+    .topic-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 98px;
+    }
+    .topic-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .topic-card.completed {
+      border-color: var(--success);
+      background: #f0fdf4;
+    }
+    .topic-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+    .topic-card.completed .topic-num { color: var(--success); }
+    .topic-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin: 4px 0 6px;
+      line-height: 1.25;
+    }
+    .topic-badge {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .back-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--card);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    /* Vocabulary */
+    .vocab-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .vocab-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+    }
+    .vocab-en { font-weight: 700; font-size: 1rem; color: var(--primary-dark); }
+    .vocab-es { font-size: 0.85rem; color: var(--muted); }
+    .speak-btn {
+      border: none;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .speak-btn:active { transform: scale(0.94); }
+
+    /* Spelling Game */
+    .spell-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .spell-prompt {
+      text-align: center;
+      padding: 16px 10px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .spell-prompt .es-word {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .spell-answer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      min-height: 48px;
+      padding: 8px;
+      border-bottom: 2px dashed var(--border);
+      margin-bottom: 16px;
+    }
+    .letter-slot {
+      width: 34px;
+      height: 40px;
+      border-radius: 8px;
+      border: 2px solid var(--primary);
+      background: #eff6ff;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .letter-slot.space-slot {
+      width: 16px;
+      border: none;
+      background: transparent;
+      cursor: default;
+    }
+    .letter-pool {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .pool-btn {
+      min-width: 38px;
+      height: 42px;
+      padding: 0 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+      text-transform: uppercase;
+    }
+    .pool-btn.used {
+      opacity: 0.28;
+      pointer-events: none;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .btn {
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-success { background: var(--success); color: #fff; }
+    .feedback {
+      text-align: center;
+      font-weight: 700;
+      margin-top: 12px;
+      min-height: 24px;
+      font-size: 0.95rem;
+    }
+    .feedback.ok { color: var(--success); }
+    .feedback.err { color: var(--danger); }
+
+    /* Quiz */
+    .quiz-q {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .quiz-opt {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .quiz-opt:hover { border-color: var(--primary); background: #eff6ff; }
+    .quiz-opt.correct { background: #dcfce7; border-color: var(--success); color: #166534; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+    .quiz-opt:disabled { cursor: default; }
+
+    .score-box {
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .score-box h3 { font-size: 1.35rem; margin-bottom: 6px; }
+    .reset-link {
+      display: block;
+      margin: 22px auto 0;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📘 Reparación de Inglés — 6to Grado</h1>
+  <p>12 Temas • Vocabulario, Deletreo y Práctica</p>
+</header>
+
+<div class="container">
+  <!-- HOME VIEW -->
+  <div id="home-view" class="view active">
+    <div class="progress-bar-wrap">
+      <div class="progress-header">
+        <span>Progreso general</span>
+        <span id="progress-text">0 / 12 temas</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="topic-grid" class="topic-grid"></div>
+    <button class="reset-link" onclick="resetProgress()">Reiniciar progreso guardado</button>
+  </div>
+
+  <!-- TOPIC VIEW -->
+  <div id="topic-view" class="view">
+    <button class="back-btn" onclick="goHome()">← Volver a los temas</button>
+    <h2 id="active-topic-title" style="margin-bottom: 12px; font-size: 1.2rem;"></h2>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('vocab')">📖 Vocabulario</button>
+      <button class="tab-btn" onclick="switchTab('spell')">🔤 Deletreo</button>
+      <button class="tab-btn" onclick="switchTab('quiz')">✅ Práctica</button>
+    </div>
+
+    <div id="tab-vocab" class="panel">
+      <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">Toca el ícono 🔊 para escuchar la pronunciación en inglés.</p>
+      <div id="vocab-list" class="vocab-list"></div>
+    </div>
+
+    <div id="tab-spell" class="panel" style="display:none;">
+      <div class="spell-meta">
+        <span id="spell-counter">Palabra 1 / 1</span>
+        <span id="spell-score">Aciertos: 0</span>
+      </div>
+      <div class="spell-prompt">
+        <div style="font-size:0.8rem; color:var(--muted); margin-bottom:4px;">¿Cómo se escribe en inglés?</div>
+        <div id="spell-es" class="es-word"></div>
+        <button class="btn btn-secondary" style="margin-top:8px; padding:6px 12px; font-size:0.8rem;" onclick="speakCurrentSpell()">🔊 Escuchar pista</button>
+      </div>
+      <div id="spell-answer" class="spell-answer"></div>
+      <div id="spell-pool" class="letter-pool"></div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="clearSpell()">Borrar</button>
+        <button class="btn btn-primary" onclick="checkSpell()">Comprobar</button>
+        <button class="btn btn-success" onclick="nextSpell()">Siguiente →</button>
+      </div>
+      <div id="spell-feedback" class="feedback"></div>
+    </div>
+
+    <div id="tab-quiz" class="panel" style="display:none;">
+      <div id="quiz-body"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const TOPICS = [
+  {
+    id: 1,
+    title: "Personal information and response",
+    vocab: [
+      { en: "name", es: "nombre" },
+      { en: "age", es: "edad" },
+      { en: "address", es: "dirección" },
+      { en: "phone number", es: "número de teléfono" },
+      { en: "birthday", es: "cumpleaños" },
+      { en: "email", es: "correo electrónico" },
+      { en: "nickname", es: "apodo" },
+      { en: "surname", es: "apellido" }
+    ],
+    quiz: [
+      { q: "¿Cómo respondes a 'What is your name?'", opts: ["I am twelve years old.", "My name is Lucas.", "I live in Managua.", "I am fine."], a: 1 },
+      { q: "¿Qué significa 'How old are you?'", opts: ["¿Cómo estás?", "¿Dónde vives?", "¿Cuántos años tienes?", "¿Cuándo es tu cumpleaños?"], a: 2 },
+      { q: "Respuesta correcta para 'Where do you live?'", opts: ["I live in Granada.", "My birthday is in May.", "I am fine, thanks.", "My surname is Pérez."], a: 0 },
+      { q: "¿Cuál palabra significa 'apellido'?", opts: ["nickname", "address", "surname", "age"], a: 2 },
+      { q: "Completa: 'My ______ is 555-1234.'", opts: ["birthday", "phone number", "name", "email"], a: 1 }
+    ]
+  },
+  {
+    id: 2,
+    title: "Countries and Nationalities",
+    vocab: [
+      { en: "Nicaragua", es: "Nicaragua" },
+      { en: "Nicaraguan", es: "nicaragüense" },
+      { en: "Mexico", es: "México" },
+      { en: "Mexican", es: "mexicano/a" },
+      { en: "Spain", es: "España" },
+      { en: "Spanish", es: "español/a" },
+      { en: "Japan", es: "Japón" },
+      { en: "Japanese", es: "japonés/a" },
+      { en: "France", es: "Francia" },
+      { en: "French", es: "francés/a" }
+    ],
+    quiz: [
+      { q: "If you are from Mexico, you are ______.", opts: ["Spanish", "Mexican", "French", "Japan"], a: 1 },
+      { q: "¿Cuál es la nacionalidad de 'Japan'?", opts: ["Japan", "Japanish", "Japanese", "Japanan"], a: 2 },
+      { q: "People from France are ______.", opts: ["France", "French", "Spanish", "Mexican"], a: 1 },
+      { q: "I am from Nicaragua. I am ______.", opts: ["Nicaraguan", "Nicaragua", "Spanish", "American"], a: 0 },
+      { q: "¿Qué país corresponde a 'Spanish'?", opts: ["Mexico", "France", "Spain", "Japan"], a: 2 }
+    ]
+  },
+  {
+    id: 3,
+    title: "Should and ought to and must",
+    vocab: [
+      { en: "should", es: "debería (consejo)" },
+      { en: "ought to", es: "debería (consejo formal)" },
+      { en: "must", es: "deber (obligación fuerte)" },
+      { en: "must not", es: "no deber (prohibición)" },
+      { en: "advice", es: "consejo" },
+      { en: "rule", es: "regla" },
+      { en: "respect", es: "respetar" },
+      { en: "study", es: "estudiar" }
+    ],
+    quiz: [
+      { q: "You ______ wear a seatbelt. It is the law.", opts: ["should", "ought to", "must", "advice"], a: 2 },
+      { q: "¿Qué modal se usa principalmente para dar un consejo?", opts: ["must", "should", "must not", "rule"], a: 1 },
+      { q: "Completa: 'Students ______ respect their teachers.' (consejo)", opts: ["ought to", "must not", "ought", "rule"], a: 0 },
+      { q: "You ______ cheat on the exam. (prohibición)", opts: ["should", "ought to", "must not", "must"], a: 2 },
+      { q: "Si tienes fiebre, tu doctor dice: 'You ______ rest.'", opts: ["must not", "should", "rule", "study"], a: 1 }
+    ]
+  },
+  {
+    id: 4,
+    title: "Body parts and Organs",
+    vocab: [
+      { en: "heart", es: "corazón" },
+      { en: "brain", es: "cerebro" },
+      { en: "lungs", es: "pulmones" },
+      { en: "stomach", es: "estómago" },
+      { en: "liver", es: "hígado" },
+      { en: "shoulder", es: "hombro" },
+      { en: "elbow", es: "codo" },
+      { en: "knee", es: "rodilla" }
+    ],
+    quiz: [
+      { q: "Which organ pumps blood through the body?", opts: ["stomach", "lungs", "heart", "brain"], a: 2 },
+      { q: "We use our ______ to breathe air.", opts: ["lungs", "liver", "knee", "elbow"], a: 0 },
+      { q: "¿Qué órgano ayuda a pensar y controlar el cuerpo?", opts: ["heart", "brain", "stomach", "shoulder"], a: 1 },
+      { q: "¿Cómo se dice 'rodilla' en inglés?", opts: ["elbow", "shoulder", "knee", "liver"], a: 2 },
+      { q: "Food goes into your ______ when you eat.", opts: ["lungs", "stomach", "brain", "heart"], a: 1 }
+    ]
+  },
+  {
+    id: 5,
+    title: "Family types and members",
+    vocab: [
+      { en: "nuclear family", es: "familia nuclear" },
+      { en: "extended family", es: "familia extendida" },
+      { en: "single parent", es: "padre/madre soltero/a" },
+      { en: "cousin", es: "primo / prima" },
+      { en: "nephew", es: "sobrino" },
+      { en: "niece", es: "sobrina" },
+      { en: "uncle", es: "tío" },
+      { en: "aunt", es: "tía" }
+    ],
+    quiz: [
+      { q: "Parents and their children living together form a ______.", opts: ["extended family", "nuclear family", "cousin", "uncle"], a: 1 },
+      { q: "Your aunt's or uncle's child is your ______.", opts: ["nephew", "niece", "cousin", "aunt"], a: 2 },
+      { q: "¿Qué significa 'nephew'?", opts: ["sobrina", "primo", "sobrino", "tío"], a: 2 },
+      { q: "Your mother's sister is your ______.", opts: ["uncle", "aunt", "niece", "cousin"], a: 1 },
+      { q: "Grandparents, aunts, uncles, and cousins are part of an ______.", opts: ["nuclear family", "single parent", "extended family", "nephew"], a: 2 }
+    ]
+  },
+  {
+    id: 6,
+    title: "Comparatives and superlatives",
+    vocab: [
+      { en: "taller", es: "más alto" },
+      { en: "tallest", es: "el más alto" },
+      { en: "bigger", es: "más grande" },
+      { en: "biggest", es: "el más grande" },
+      { en: "better", es: "mejor" },
+      { en: "best", es: "el mejor" },
+      { en: "worse", es: "peor" },
+      { en: "more expensive", es: "más caro" }
+    ],
+    quiz: [
+      { q: "An elephant is ______ than a mouse.", opts: ["big", "bigger", "biggest", "more big"], a: 1 },
+      { q: "Mount Everest is the ______ mountain in the world.", opts: ["tall", "taller", "tallest", "most tall"], a: 2 },
+      { q: "¿Cuál es el comparativo irregular de 'good'?", opts: ["gooder", "more good", "better", "best"], a: 2 },
+      { q: "This phone is ______ than that one.", opts: ["more expensive", "expensiver", "most expensive", "expensive"], a: 0 },
+      { q: "¿Cuál es el superlativo de 'good'?", opts: ["better", "worse", "best", "goodest"], a: 2 }
+    ]
+  },
+  {
+    id: 7,
+    title: "Appliances",
+    vocab: [
+      { en: "refrigerator", es: "refrigeradora" },
+      { en: "blender", es: "licuadora" },
+      { en: "microwave", es: "microondas" },
+      { en: "toaster", es: "tostadora" },
+      { en: "washing machine", es: "lavadora" },
+      { en: "oven", es: "horno" },
+      { en: "iron", es: "plancha" },
+      { en: "vacuum cleaner", es: "aspiradora" }
+    ],
+    quiz: [
+      { q: "You use a ______ to keep food cold.", opts: ["oven", "toaster", "refrigerator", "iron"], a: 2 },
+      { q: "Which appliance makes smoothies and juices?", opts: ["blender", "microwave", "washing machine", "oven"], a: 0 },
+      { q: "¿Cómo se dice 'lavadora' en inglés?", opts: ["vacuum cleaner", "washing machine", "toaster", "blender"], a: 1 },
+      { q: "You use an ______ to remove wrinkles from clothes.", opts: ["iron", "oven", "microwave", "blender"], a: 0 },
+      { q: "You heat food quickly in a ______.", opts: ["refrigerator", "microwave", "iron", "toaster"], a: 1 }
+    ]
+  },
+  {
+    id: 8,
+    title: "Containers",
+    vocab: [
+      { en: "bottle", es: "botella" },
+      { en: "can", es: "lata" },
+      { en: "jar", es: "frasco" },
+      { en: "box", es: "caja" },
+      { en: "carton", es: "cartón (de leche/jugo)" },
+      { en: "bag", es: "bolsa" },
+      { en: "cup", es: "taza" },
+      { en: "bowl", es: "tazón" }
+    ],
+    quiz: [
+      { q: "A ______ of milk.", opts: ["can", "carton", "jar", "box"], a: 1 },
+      { q: "A ______ of soda.", opts: ["can", "bowl", "box", "cup"], a: 0 },
+      { q: "¿Cuál contenedor se usa comúnmente para mermelada o miel?", opts: ["bag", "jar", "box", "cup"], a: 1 },
+      { q: "A ______ of cereal.", opts: ["bottle", "can", "box", "cup"], a: 2 },
+      { q: "A ______ of water.", opts: ["bottle", "box", "bowl", "jar"], a: 0 }
+    ]
+  },
+  {
+    id: 9,
+    title: "Cooking verbs",
+    vocab: [
+      { en: "boil", es: "hervir" },
+      { en: "fry", es: "freír" },
+      { en: "bake", es: "hornear" },
+      { en: "chop", es: "picar" },
+      { en: "mix", es: "mezclar" },
+      { en: "peel", es: "pelar" },
+      { en: "slice", es: "rebanar" },
+      { en: "pour", es: "verter / servir" }
+    ],
+    quiz: [
+      { q: "To cook a cake in the oven is to ______.", opts: ["boil", "fry", "bake", "peel"], a: 2 },
+      { q: "To remove the skin from a banana or potato is to ______.", opts: ["chop", "peel", "mix", "pour"], a: 1 },
+      { q: "¿Qué significa 'boil'?", opts: ["freír", "picar", "hervir", "hornear"], a: 2 },
+      { q: "To cook eggs in hot oil is to ______.", opts: ["fry", "slice", "peel", "bake"], a: 0 },
+      { q: "Use a spoon to ______ the ingredients together.", opts: ["chop", "mix", "peel", "slice"], a: 1 }
+    ]
+  },
+  {
+    id: 10,
+    title: "Holidays and celebrations",
+    vocab: [
+      { en: "Christmas", es: "Navidad" },
+      { en: "Easter", es: "Pascua / Semana Santa" },
+      { en: "New Year", es: "Año Nuevo" },
+      { en: "Independence Day", es: "Día de la Independencia" },
+      { en: "birthday", es: "cumpleaños" },
+      { en: "Mother's Day", es: "Día de las Madres" },
+      { en: "fireworks", es: "fuegos artificiales" },
+      { en: "parade", es: "desfile" }
+    ],
+    quiz: [
+      { q: "People celebrate ______ on December 25th.", opts: ["Easter", "Christmas", "New Year", "Mother's Day"], a: 1 },
+      { q: "At midnight on December 31st, we celebrate ______.", opts: ["New Year", "Easter", "Christmas", "birthday"], a: 0 },
+      { q: "¿Qué significa 'fireworks'?", opts: ["desfile", "fuegos artificiales", "regalo", "fiesta"], a: 1 },
+      { q: "A colorful march of bands and floats in the street is a ______.", opts: ["birthday", "holiday", "parade", "gift"], a: 2 },
+      { q: "¿Cómo se dice 'Día de la Independencia' en inglés?", opts: ["Mother's Day", "New Year", "Independence Day", "Easter"], a: 2 }
+    ]
+  },
+  {
+    id: 11,
+    title: "Many and much",
+    vocab: [
+      { en: "many", es: "muchos/as (contables)" },
+      { en: "much", es: "mucho/a (incontables)" },
+      { en: "how many", es: "cuántos/as (contables)" },
+      { en: "how much", es: "cuánto/a (incontables)" },
+      { en: "sugar", es: "azúcar (incontable)" },
+      { en: "water", es: "agua (incontable)" },
+      { en: "apples", es: "manzanas (contable)" },
+      { en: "books", es: "libros (contable)" }
+    ],
+    quiz: [
+      { q: "How ______ apples are in the basket?", opts: ["much", "many", "sugar", "water"], a: 1 },
+      { q: "How ______ water do you drink every day?", opts: ["many", "much", "apples", "books"], a: 1 },
+      { q: "There isn't ______ sugar left in the jar.", opts: ["many", "much", "books", "how many"], a: 1 },
+      { q: "¿Cuál se usa con sustantivos contables en plural?", opts: ["much", "many", "how much", "water"], a: 1 },
+      { q: "She has ______ friends at school.", opts: ["much", "many", "how much", "sugar"], a: 1 }
+    ]
+  },
+  {
+    id: 12,
+    title: "Animals",
+    vocab: [
+      { en: "lion", es: "león" },
+      { en: "elephant", es: "elefante" },
+      { en: "giraffe", es: "jirafa" },
+      { en: "dolphin", es: "delfín" },
+      { en: "eagle", es: "águila" },
+      { en: "turtle", es: "tortuga" },
+      { en: "butterfly", es: "mariposa" },
+      { en: "shark", es: "tiburón" }
+    ],
+    quiz: [
+      { q: "Which animal is the tallest land animal with a long neck?", opts: ["lion", "giraffe", "turtle", "eagle"], a: 1 },
+      { q: "A ______ is a smart mammal that lives in the ocean.", opts: ["dolphin", "eagle", "lion", "butterfly"], a: 0 },
+      { q: "¿Cómo se dice 'águila' en inglés?", opts: ["shark", "turtle", "eagle", "dolphin"], a: 2 },
+      { q: "Which animal moves slowly and carries a shell?", opts: ["lion", "turtle", "giraffe", "shark"], a: 1 },
+      { q: "A colorful insect that starts as a caterpillar is a ______.", opts: ["butterfly", "eagle", "dolphin", "turtle"], a: 0 }
+    ]
+  }
+];
+
+let completed = JSON.parse(localStorage.getItem("eng6_completed_12") || "[]");
+let activeTopic = null;
+
+// Spelling state
+let spellIdx = 0;
+let spellScore = 0;
+let spellLetters = [];
+let spellChosen = [];
+
+// Quiz state
+let quizIdx = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function saveProgress() {
+  localStorage.setItem("eng6_completed_12", JSON.stringify(completed));
+}
+
+function updateProgressBar() {
+  const count = completed.length;
+  document.getElementById("progress-text").textContent = `${count} / ${TOPICS.length} temas`;
+  document.getElementById("progress-fill").style.width = `${(count / TOPICS.length) * 100}%`;
+}
+
+function renderHome() {
+  const grid = document.getElementById("topic-grid");
+  grid.innerHTML = "";
+  TOPICS.forEach(t => {
+    const isDone = completed.includes(t.id);
+    const card = document.createElement("div");
+    card.className = "topic-card" + (isDone ? " completed" : "");
+    card.onclick = () => openTopic(t.id);
+    card.innerHTML = `
+      <div>
+        <div class="topic-num">Tema ${t.id} ${isDone ? "✓" : ""}</div>
+        <div class="topic-title">${t.title}</div>
+      </div>
+      <div class="topic-badge">${t.vocab.length} palabras • 5 preguntas</div>
+    `;
+    grid.appendChild(card);
+  });
+  updateProgressBar();
+}
+
+function goHome() {
+  document.getElementById("topic-view").classList.remove("active");
+  document.getElementById("home-view").classList.add("active");
+  renderHome();
+}
+
+function openTopic(id) {
+  activeTopic = TOPICS.find(t => t.id === id);
+  document.getElementById("active-topic-title").textContent = `Tema ${activeTopic.id}: ${activeTopic.title}`;
+  document.getElementById("home-view").classList.remove("active");
+  document.getElementById("topic-view").classList.add("active");
+  renderVocab();
+  initSpell();
+  initQuiz();
+  switchTab("vocab");
+}
+
+function switchTab(tab) {
+  document.querySelectorAll(".tab-btn").forEach((b, i) => {
+    b.classList.toggle("active", (i === 0 && tab === "vocab") || (i === 1 && tab === "spell") || (i === 2 && tab === "quiz"));
+  });
+  document.getElementById("tab-vocab").style.display = tab === "vocab" ? "block" : "none";
+  document.getElementById("tab-spell").style.display = tab === "spell" ? "block" : "none";
+  document.getElementById("tab-quiz").style.display = tab === "quiz" ? "block" : "none";
+}
+
+function speak(text) {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function renderVocab() {
+  const list = document.getElementById("vocab-list");
+  list.innerHTML = "";
+  activeTopic.vocab.forEach(item => {
+    const el = document.createElement("div");
+    el.className = "vocab-item";
+    el.innerHTML = `
+      <div>
+        <div class="vocab-en">${item.en}</div>
+        <div class="vocab-es">${item.es}</div>
+      </div>
+      <button class="speak-btn" title="Escuchar" onclick="speak('${item.en.replace(/'/g, "\\'")}')">🔊</button>
+    `;
+    list.appendChild(el);
+  });
+}
+
+// Spelling Game
+function initSpell() {
+  spellIdx = 0;
+  spellScore = 0;
+  loadSpellWord();
+}
+
+function loadSpellWord() {
+  const item = activeTopic.vocab[spellIdx];
+  document.getElementById("spell-counter").textContent = `Palabra ${spellIdx + 1} / ${activeTopic.vocab.length}`;
+  document.getElementById("spell-score").textContent = `Aciertos: ${spellScore}`;
+  document.getElementById("spell-es").textContent = item.es;
+  document.getElementById("spell-feedback").textContent = "";
+  document.getElementById("spell-feedback").className = "feedback";
+
+  const target = item.en.toLowerCase();
+  const letters = target.replace(/[^a-z']/g, "").split("");
+  spellLetters = letters.map((ch, idx) => ({ ch, id: idx }));
+  // Shuffle
+  for (let i = spellLetters.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [spellLetters[i], spellLetters[j]] = [spellLetters[j], spellLetters[i]];
+  }
+  spellChosen = [];
+  renderSpellUI();
+}
+
+function renderSpellUI() {
+  const ansWrap = document.getElementById("spell-answer");
+  const poolWrap = document.getElementById("spell-pool");
+  ansWrap.innerHTML = "";
+  poolWrap.innerHTML = "";
+
+  const target = activeTopic.vocab[spellIdx].en.toLowerCase();
+  const cleanSlots = [];
+  let letterCursor = 0;
+  for (let i = 0; i < target.length; i++) {
+    if (target[i] === " ") {
+      cleanSlots.push({ isSpace: true });
+    } else {
+      cleanSlots.push({ isSpace: false, chosen: spellChosen[letterCursor] || null, idx: letterCursor });
+      letterCursor++;
+    }
+  }
+
+  cleanSlots.forEach(slot => {
+    const div = document.createElement("div");
+    if (slot.isSpace) {
+      div.className = "letter-slot space-slot";
+    } else {
+      div.className = "letter-slot";
+      div.textContent = slot.chosen ? slot.chosen.ch : "";
+      if (slot.chosen) {
+        div.onclick = () => {
+          spellChosen.splice(slot.idx, 1);
+          renderSpellUI();
+        };
+      }
+    }
+    ansWrap.appendChild(div);
+  });
+
+  const usedIds = new Set(spellChosen.map(c => c.id));
+  spellLetters.forEach(obj => {
+    const btn = document.createElement("button");
+    btn.className = "pool-btn" + (usedIds.has(obj.id) ? " used" : "");
+    btn.textContent = obj.ch;
+    btn.onclick = () => {
+      spellChosen.push(obj);
+      renderSpellUI();
+    };
+    poolWrap.appendChild(btn);
+  });
+}
+
+function speakCurrentSpell() {
+  speak(activeTopic.vocab[spellIdx].en);
+}
+
+function clearSpell() {
+  spellChosen = [];
+  document.getElementById("spell-feedback").textContent = "";
+  renderSpellUI();
+}
+
+function checkSpell() {
+  const item = activeTopic.vocab[spellIdx];
+  const expected = item.en.toLowerCase().replace(/[^a-z']/g, "");
+  const got = spellChosen.map(c => c.ch).join("");
+  const fb = document.getElementById("spell-feedback");
+  if (got === expected) {
+    fb.textContent = `¡Correcto! "${item.en}"`;
+    fb.className = "feedback ok";
+    spellScore++;
+    document.getElementById("spell-score").textContent = `Aciertos: ${spellScore}`;
+    speak(item.en);
+  } else {
+    fb.textContent = `Aún no. La respuesta correcta es "${item.en}".`;
+    fb.className = "feedback err";
+  }
+}
+
+function nextSpell() {
+  if (spellIdx < activeTopic.vocab.length - 1) {
+    spellIdx++;
+    loadSpellWord();
+  } else {
+    document.getElementById("spell-feedback").textContent = `¡Terminaste el deletreo! Puntuación: ${spellScore}/${activeTopic.vocab.length}`;
+    document.getElementById("spell-feedback").className = "feedback ok";
+  }
+}
+
+// Quiz
+function initQuiz() {
+  quizIdx = 0;
+  quizScore = 0;
+  quizAnswered = false;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const body = document.getElementById("quiz-body");
+  if (quizIdx >= activeTopic.quiz.length) {
+    const passed = quizScore >= 3;
+    if (passed && !completed.includes(activeTopic.id)) {
+      completed.push(activeTopic.id);
+      saveProgress();
+    }
+    body.innerHTML = `
+      <div class="score-box">
+        <h3>${passed ? "🎉 ¡Excelente trabajo!" : "💪 Sigue practicando"}</h3>
+        <p style="font-size:1.1rem; margin: 8px 0;">Tu puntuación: <strong>${quizScore} / ${activeTopic.quiz.length}</strong></p>
+        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:16px;">${passed ? "Tema marcado como completado." : "Necesitas al menos 3 aciertos para completar el tema."}</p>
+        <button class="btn btn-primary" onclick="initQuiz()">Reintentar práctica</button>
+        <button class="btn btn-secondary" style="margin-left:8px;" onclick="goHome()">Ir a temas</button>
+      </div>
+    `;
+    return;
+  }
+
+  const item = activeTopic.quiz[quizIdx];
+  quizAnswered = false;
+  body.innerHTML = `
+    <div class="spell-meta">
+      <span>Pregunta ${quizIdx + 1} / ${activeTopic.quiz.length}</span>
+      <span>Puntos: ${quizScore}</span>
+    </div>
+    <div class="quiz-q">${item.q}</div>
+    <div class="quiz-options" id="quiz-opts"></div>
+    <div id="quiz-feedback" class="feedback"></div>
+    <div class="btn-row" style="margin-top:12px;">
+      <button id="quiz-next-btn" class="btn btn-primary" style="display:none;" onclick="nextQuiz()">Siguiente →</button>
+    </div>
+  `;
+
+  const optsDiv = document.getElementById("quiz-opts");
+  item.opts.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "quiz-opt";
+    btn.textContent = opt;
+    btn.onclick = () => selectQuizOpt(idx, btn);
+    optsDiv.appendChild(btn);
+  });
+}
+
+function selectQuizOpt(idx, btn) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const item = activeTopic.quiz[quizIdx];
+  const allBtns = document.querySelectorAll(".quiz-opt");
+  allBtns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById("quiz-feedback");
+  if (idx === item.a) {
+    btn.classList.add("correct");
+    fb.textContent = "¡Correcto!";
+    fb.className = "feedback ok";
+    quizScore++;
+  } else {
+    btn.classList.add("wrong");
+    allBtns[item.a].classList.add("correct");
+    fb.textContent = `Incorrecto. La correcta era: "${item.opts[item.a]}"`;
+    fb.className = "feedback err";
+  }
+  document.getElementById("quiz-next-btn").style.display = "inline-block";
+}
+
+function nextQuiz() {
+  quizIdx++;
+  renderQuiz();
+}
+
+function resetProgress() {
+  if (confirm("¿Seguro que deseas reiniciar tu progreso guardado?")) {
+    completed = [];
+    saveProgress();
+    renderHome();
+  }
+}
+
+renderHome();
+</script>
+</body>
+</html>
